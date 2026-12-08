@@ -1,0 +1,69 @@
+@use 'abstracts' as *;
+
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $z-cursor;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity $duration-fast linear;
+  will-change: transform;
+}
+
+:host(.is-visible) {
+  opacity: 1;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.9rem 0 0 0.9rem;
+  border-radius: 50%;
+  background: $color-tangerine;
+  @include hard-border;
+  border-width: 2px;
+  transition:
+    width $duration-base $ease-bounce,
+    height $duration-base $ease-bounce,
+    margin $duration-base $ease-bounce,
+    background-color $duration-fast linear,
+    rotate $duration-base $ease-bounce;
+
+  &__label {
+    @include mono;
+    font-size: 0.6875rem;
+    opacity: 0;
+    transition: opacity $duration-fast linear;
+  }
+}
+
+:host([data-state='link']) .cursor {
+  width: 2rem;
+  height: 2rem;
+  background: $color-sun;
+}
+
+:host([data-state='view']) .cursor,
+:host([data-state='drag']) .cursor {
+  width: 5rem;
+  height: 5rem;
+  margin: 0.5rem 0 0 0.5rem;
+  background: $color-sun;
+  rotate: -8deg;
+  @include hard-shadow(4px);
+
+  .cursor__label {
+    opacity: 1;
+  }
+}
+
+:host([data-state='drag']) .cursor {
+  background: $color-mint;
+}

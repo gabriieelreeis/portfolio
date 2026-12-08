@@ -1,0 +1,100 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.footer {
+  background: $color-ink;
+  color: $color-paper;
+  overflow: hidden;
+
+  &__inner {
+    @include container;
+    display: grid;
+    gap: 2rem;
+    padding-block: fluid(2.5rem, 4rem) 2rem;
+  }
+
+  &__wordmark {
+    font-family: $font-display;
+    font-weight: 900;
+    font-size: min(10.4vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+
+    span {
+      color: $color-sun;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+
+    &--meta {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba($color-paper, 0.2);
+      font-size: 0.875rem;
+    }
+  }
+
+  &__time {
+    display: grid;
+    gap: 0.2rem;
+
+    time {
+      font-family: $font-display;
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__label {
+    @include mono;
+    color: rgba($color-paper, 0.72);
+  }
+
+  &__social,
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__pill {
+    @include mono;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid $color-paper;
+    border-radius: $radius-pill;
+    transition:
+      background-color $duration-fast linear,
+      color $duration-fast linear;
+
+    @include hover {
+      background: $color-paper;
+      color: $color-ink;
+    }
+
+    &:focus-visible {
+      @include focus-ring($color-sun);
+    }
+
+    &[aria-pressed='true'],
+    &--accent {
+      background: $color-sun;
+      border-color: $color-sun;
+      color: $color-ink;
+    }
+  }
+}

@@ -1,0 +1,152 @@
+@use '../abstracts' as *;
+
+// Scroll reveal: [grReveal] toggles .is-inview once the element enters the viewport.
+:root:not(.reduced-motion) {
+  [data-reveal] {
+    transition:
+      opacity $duration-slow $ease-out,
+      transform $duration-slow $ease-out,
+      clip-path $duration-slow $ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: transform, opacity;
+  }
+
+  [data-reveal='rise']:not(.is-inview) {
+    opacity: 0;
+    transform: translate3d(0, 2.5rem, 0);
+  }
+
+  [data-reveal='pop']:not(.is-inview) {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+
+  [data-reveal='pop'] {
+    transition-timing-function: $ease-bounce;
+  }
+
+  [data-reveal='slide-left']:not(.is-inview) {
+    opacity: 0;
+    transform: translate3d(-3rem, 0, 0) rotate(-3deg);
+  }
+
+  [data-reveal='slide-right']:not(.is-inview) {
+    opacity: 0;
+    transform: translate3d(3rem, 0, 0) rotate(3deg);
+  }
+
+  [data-reveal='wipe']:not(.is-inview) {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  [data-reveal='wipe'] {
+    clip-path: inset(0 0 0 0);
+  }
+
+  // Split text: each .word/.char rises from behind its line mask.
+  [data-split] .split-unit {
+    display: inline-block;
+    transition: transform 800ms $ease-bounce;
+    transition-delay: calc(var(--i, 0) * 34ms + var(--reveal-delay, 0ms));
+  }
+
+  [data-split]:not(.is-inview) .split-unit {
+    transform: translate3d(0, 170%, 0) rotate(8deg);
+  }
+}
+
+[data-split] .split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.24em 0.06em;
+  margin: -0.24em -0.06em;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(var(--rotate, 0deg));
+  }
+
+  25% {
+    transform: rotate(calc(var(--rotate, 0deg) - 5deg));
+  }
+
+  75% {
+    transform: rotate(calc(var(--rotate, 0deg) + 5deg));
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--rotate, 0deg));
+  }
+
+  50% {
+    transform: translate3d(0, -0.6rem, 0) rotate(calc(var(--rotate, 0deg) + 2deg));
+  }
+}
+
+// Calm version: no movement at all.
+:root.reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Router view transitions (color curtain between pages).
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 320ms $ease-in-out both vt-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 520ms $ease-out both vt-in;
+  }
+
+  ::view-transition-group(project-cover) {
+    animation-duration: 620ms;
+    animation-timing-function: $ease-in-out;
+  }
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -2rem, 0);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    clip-path: inset(100% 0 0 0 round 2rem 2rem 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

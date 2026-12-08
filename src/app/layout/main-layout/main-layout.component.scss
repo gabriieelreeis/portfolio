@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.main {
+  display: block;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  &:focus {
+    outline: none;
+  }
+}

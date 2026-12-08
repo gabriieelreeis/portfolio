@@ -1,0 +1,138 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  border-radius: $radius-md;
+  @include hard-border;
+
+  &--featured {
+    @include up('md') {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  &--hero {
+    aspect-ratio: 4 / 3;
+
+    @include up('md') {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  &__pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    @include dots(rgba($color-ink, 0.22), 1.1rem);
+  }
+
+  &--ink &__pattern,
+  &--cobalt &__pattern {
+    @include dots(rgba($color-paper, 0.26), 1.1rem);
+  }
+
+  &__device {
+    position: absolute;
+    transition:
+      transform 900ms $ease-bounce,
+      opacity 400ms linear;
+    transition-delay: calc(var(--d, 0) * 130ms);
+  }
+
+  &__phone {
+    --phone-width: 34%;
+
+    &--1 {
+      top: 10%;
+      left: 13%;
+      z-index: 2;
+      rotate: -7deg;
+    }
+
+    &--2 {
+      top: 20%;
+      left: 52%;
+      z-index: 1;
+      rotate: 6deg;
+    }
+
+    &--3 {
+      display: none;
+    }
+  }
+
+  &--featured &__phone,
+  &--hero &__phone {
+    @include up('md') {
+      --phone-width: 25%;
+
+      &--1 {
+        top: 9%;
+        left: 9%;
+      }
+
+      &--2 {
+        top: 18%;
+        left: 38%;
+        rotate: 4deg;
+      }
+
+      &--3 {
+        display: block;
+        top: 12%;
+        left: 67%;
+        rotate: 9deg;
+      }
+    }
+  }
+
+  &__wide {
+    top: 15%;
+    left: 8%;
+    width: 84%;
+    rotate: -3deg;
+  }
+
+  &--browser &__wide {
+    top: 12%;
+  }
+
+  &__sticker {
+    position: absolute;
+    top: 6%;
+    right: 5%;
+    z-index: 3;
+    --sticker-size: clamp(2.25rem, 9%, 4rem);
+
+    @include motion {
+      animation: spin 14s linear infinite;
+    }
+  }
+}
+
+// Devices jump in when the cover enters the viewport (the project page cover is static).
+@include motion {
+  .cover:not(.is-inview, .cover--hero) .cover__device {
+    opacity: 0;
+    transform: translate3d(0, 55%, 0) rotate(14deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host-context(.project:hover) .cover.is-inview .cover__device {
+    transition-duration: 500ms;
+    transition-delay: 0ms;
+    transform: translate3d(0, -4%, 0) rotate(-2deg);
+
+    &:nth-of-type(2) {
+      transform: translate3d(3%, -2%, 0) rotate(3deg);
+    }
+  }
+}

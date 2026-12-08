@@ -1,0 +1,80 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.frame {
+  overflow: hidden;
+  border-radius: $radius-md;
+  background: $color-ink;
+  @include sticker(8px);
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2rem;
+    padding-inline: 0.8rem;
+    background: $color-paper;
+    border-bottom: $border-width solid $color-ink;
+  }
+
+  &__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    border: 1.5px solid $color-ink;
+    background: $color-tangerine;
+
+    & + & {
+      background: $color-sun;
+    }
+
+    & + & + & {
+      background: $color-mint;
+    }
+  }
+
+  &__address {
+    @include mono;
+    font-size: 0.625rem;
+    margin-left: 0.6rem;
+    padding: 0.1rem 0.7rem;
+    border-radius: $radius-pill;
+    border: 1.5px solid $color-ink;
+    background: $color-card;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__screen {
+    aspect-ratio: var(--frame-ratio, 16 / 9);
+    background: #000;
+    --picture-fit: cover;
+    --picture-position: 50% 0;
+  }
+}
+
+:host(.is-tv) {
+  .frame {
+    padding: 0.55rem;
+    border-radius: $radius-md;
+  }
+
+  .frame__screen {
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+}
+
+.stand {
+  width: 34%;
+  height: 1.1rem;
+  margin: 0 auto;
+  background: $color-ink;
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  transform: translateY(6px);
+}

@@ -1,0 +1,45 @@
+<svg viewBox="0 0 120 120" focusable="false">
+  @switch (icon()) {
+    @case ('mobile') {
+      <rect class="shadow" x="40" y="14" width="52" height="98" rx="10" />
+      <rect class="body" x="34" y="8" width="52" height="98" rx="10" />
+      <rect class="screen" x="41" y="20" width="38" height="66" rx="4" />
+      <rect class="accent" x="46" y="26" width="28" height="14" rx="3" />
+      <path class="stroke" d="M46 48h28M46 57h20M46 66h24" />
+      <circle class="ink" cx="60" cy="96" r="3.5" />
+      <path
+        class="spark float"
+        d="M98 20c1 9 4 12 13 13-9 1-12 4-13 13-1-9-4-12-13-13 9-1 12-4 13-13Z"
+      />
+    }
+    @case ('website') {
+      <rect class="shadow" x="14" y="28" width="100" height="72" rx="9" />
+      <rect class="body" x="8" y="22" width="100" height="72" rx="9" />
+      <path class="stroke" d="M8 40h100" />
+      <circle class="ink" cx="19" cy="31" r="3" />
+      <circle class="ink" cx="30" cy="31" r="3" />
+      <rect class="accent" x="18" y="50" width="40" height="34" rx="4" />
+      <path class="stroke" d="M68 54h30M68 64h22M68 74h28" />
+      <path class="pointer float" d="M84 76 110 88 98 92 94 104Z" />
+    }
+    @case ('store') {
+      <path class="shadow" d="M30 46h72l-6 66H36Z" />
+      <path class="body" d="M24 40h72l-6 66H30Z" />
+      <path class="stroke" d="M44 52V32a16 16 0 0 1 32 0v20" />
+      <circle class="ink" cx="44" cy="54" r="3.5" />
+      <circle class="ink" cx="76" cy="54" r="3.5" />
+      <circle class="accent float" cx="96" cy="26" r="15" />
+      <path class="stroke float" d="M90 32 102 20M91.5 21.5h.1M100.5 30.5h.1" />
+    }
+    @case ('dashboard') {
+      <rect class="shadow" x="14" y="24" width="100" height="78" rx="9" />
+      <rect class="body" x="8" y="18" width="100" height="78" rx="9" />
+      <rect class="accent bar bar--1" x="20" y="60" width="13" height="26" rx="2" />
+      <rect class="accent bar bar--2" x="39" y="46" width="13" height="40" rx="2" />
+      <rect class="accent bar bar--3" x="58" y="34" width="13" height="52" rx="2" />
+      <circle class="screen" cx="89" cy="44" r="12" />
+      <path class="ink" d="M89 32a12 12 0 0 1 12 12H89Z" />
+      <path class="stroke" d="M78 68h22M78 78h16" />
+    }
+  }
+</svg>

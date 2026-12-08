@@ -1,0 +1,14 @@
+<div class="marquee">
+  <div class="marquee__track" #track>
+    @for (copy of [0, 1]; track copy) {
+      <ul class="marquee__group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+        @for (item of items(); track item) {
+          <li class="marquee__item">
+            <span>{{ item }}</span>
+            <gr-sticker shape="spark" [color]="accent()" />
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

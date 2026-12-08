@@ -1,0 +1,18 @@
+<div class="frame">
+  @if (variant() === 'browser') {
+    <div class="frame__bar" aria-hidden="true">
+      <span class="frame__dot"></span>
+      <span class="frame__dot"></span>
+      <span class="frame__dot"></span>
+      @if (label()) {
+        <span class="frame__address">{{ label() }}</span>
+      }
+    </div>
+  }
+  <div class="frame__screen">
+    <ng-content />
+  </div>
+</div>
+@if (variant() === 'tv') {
+  <div class="stand" aria-hidden="true"></div>
+}

@@ -1,0 +1,36 @@
+<section class="work section" id="trabalhos" aria-labelledby="work-title">
+  <div class="work__inner">
+    <div class="work__head">
+      <gr-section-heading
+        index="03"
+        [eyebrow]="'work.eyebrow' | t"
+        [heading]="'work.title' | t"
+        [lead]="'work.lead' | t"
+        headingId="work-title"
+        tone="pink"
+      />
+      <p class="work__count" grReveal="pop">
+        <span>{{ projects.length }}</span>
+        {{ 'work.countLabel' | t }}
+      </p>
+    </div>
+
+    <ul class="work__grid">
+      @for (project of projects; track project.slug) {
+        <li class="work__item" [class.work__item--featured]="project.featured">
+          <gr-project-card [project]="project" [index]="$index" />
+        </li>
+      }
+      <li class="work__item">
+        <a class="work__cta" routerLink="/" fragment="contato" grReveal="rise">
+          <gr-sticker class="work__cta-sticker" shape="smile" color="sun" />
+          <span class="work__cta-title">{{ 'work.ctaTitle' | t }}</span>
+          <span class="work__cta-lead">{{ 'work.ctaLead' | t }}</span>
+          <span class="btn btn--primary" aria-hidden="true">
+            {{ 'common.requestQuote' | t }} <span class="btn__icon">↗</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

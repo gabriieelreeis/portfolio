@@ -1,0 +1,45 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.not-found {
+  @include container;
+  @include grid-paper;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: none;
+  padding-block: calc(var(--header-height) + 2rem) 4rem;
+  text-align: center;
+
+  &__code {
+    display: flex;
+    align-items: center;
+    gap: 0.05em;
+    font-family: $font-display;
+    font-weight: 900;
+    font-size: fluid(6rem, 16rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: $color-cobalt;
+
+    gr-sticker {
+      --sticker-size: 0.82em;
+      rotate: -10deg;
+    }
+  }
+
+  &__title {
+    max-width: 44rem;
+    font-size: fluid(1.75rem, 3.5rem);
+  }
+
+  &__lead {
+    font-size: fluid(1.0625rem, 1.25rem);
+  }
+}

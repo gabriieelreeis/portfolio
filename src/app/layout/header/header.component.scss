@@ -1,0 +1,250 @@
+@use 'abstracts' as *;
+
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: $z-header;
+  display: block;
+  transition: transform $duration-base $ease-out;
+}
+
+:host(.is-hidden) {
+  transform: translateY(-110%);
+}
+
+.bar {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-height);
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  padding: 0.6rem 0.85rem;
+  border-radius: $radius-sm;
+  background: $color-ink;
+  color: $color-paper;
+  font-family: $font-display;
+  font-weight: 900;
+  font-size: fluid(0.8125rem, 1.0625rem);
+  letter-spacing: -0.03em;
+  rotate: -3deg;
+  transition: rotate $duration-base $ease-bounce;
+
+  &__dot {
+    color: $color-sun;
+  }
+
+  @include hover {
+    rotate: 2deg;
+  }
+}
+
+.nav {
+  display: none;
+
+  @include up('lg') {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.3rem;
+    border-radius: $radius-pill;
+    background: $color-paper;
+    @include hard-border;
+    border-width: 2px;
+  }
+
+  &__link {
+    @include mono;
+    display: block;
+    padding: 0.5rem 0.9rem;
+    border-radius: $radius-pill;
+    transition:
+      background-color $duration-fast linear,
+      color $duration-fast linear;
+
+    @include hover {
+      background: $color-ink;
+      color: $color-paper;
+    }
+  }
+}
+
+.status {
+  display: none;
+  margin: 0;
+  @include hard-shadow(4px);
+
+  @include up('lg') {
+    display: inline-flex;
+  }
+
+  &__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: $color-ink;
+
+    @include motion {
+      animation: pulse-dot 1.6s $ease-in-out infinite;
+    }
+  }
+
+  &--panel {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+}
+
+.toggle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: $radius-sm;
+  background: $color-sun;
+  @include sticker(4px);
+
+  @include up('lg') {
+    display: none;
+  }
+
+  &__icon,
+  &__icon::before,
+  &__icon::after {
+    display: block;
+    width: 1.35rem;
+    height: 3px;
+    border-radius: 2px;
+    background: $color-ink;
+    transition:
+      transform $duration-base $ease-out,
+      background-color $duration-fast linear;
+  }
+
+  &__icon {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+
+    &::before {
+      transform: translateY(-7px);
+    }
+
+    &::after {
+      transform: translateY(7px);
+    }
+  }
+}
+
+:host(.is-open) .toggle__icon {
+  background: transparent;
+
+  &::before {
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: calc(var(--header-height) + 1.5rem) 1.25rem 2rem;
+  background: $color-paper;
+  @include grid-paper;
+  overflow-y: auto;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 520ms $ease-in-out,
+    visibility 0s linear 520ms;
+
+  @include up('lg') {
+    display: none;
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__item {
+    transition: transform 520ms $ease-bounce;
+    transition-delay: calc(var(--i) * 50ms + 120ms);
+    transform: translate3d(0, 2rem, 0) rotate(3deg);
+  }
+
+  &__link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+    border-radius: $radius-md;
+    background: $color-card;
+    @include sticker(5px);
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.75rem;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  &__item:nth-child(5n + 1) &__link {
+    background: $color-sun;
+  }
+
+  &__item:nth-child(5n + 2) &__link {
+    background: $color-mint;
+  }
+
+  &__item:nth-child(5n + 3) &__link {
+    background: $color-pink;
+  }
+
+  &__item:nth-child(5n + 4) &__link {
+    background: $color-cobalt;
+    color: $color-paper;
+  }
+
+  &__item:nth-child(5n + 5) &__link {
+    background: $color-tangerine;
+  }
+
+  &__index {
+    @include mono;
+  }
+}
+
+:host(.is-open) .panel {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 520ms $ease-in-out,
+    visibility 0s;
+
+  .panel__item {
+    transform: none;
+  }
+}

@@ -1,0 +1,56 @@
+<section class="gallery" aria-labelledby="gallery-title">
+  <div class="gallery__head">
+    <div>
+      <h2 class="gallery__title" id="gallery-title">{{ 'project.gallery' | t }}</h2>
+      <p class="gallery__hint">{{ 'project.galleryHint' | t }}</p>
+    </div>
+    <div class="gallery__nav">
+      <button type="button" class="gallery__button" (click)="step(-1)">
+        <span aria-hidden="true">←</span>
+        <span class="visually-hidden">{{ 'project.previous' | t }}</span>
+      </button>
+      <button type="button" class="gallery__button" (click)="step(1)">
+        <span aria-hidden="true">→</span>
+        <span class="visually-hidden">{{ 'project.next' | t }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="gallery__track"
+    #track
+    role="region"
+    tabindex="0"
+    data-cursor="drag"
+    [attr.aria-label]="'a11y.gallery' | t"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
+    <ul class="gallery__list" [class]="'gallery__list--' + project().device">
+      @for (item of project().gallery; track item.image.path) {
+        <li class="gallery__item" grReveal="rise" [grRevealDelay]="$index * 70">
+          <figure class="gallery__figure">
+            @if (project().device === 'phone') {
+              <gr-phone-frame [style.--phone-ratio]="ratio(item)">
+                <gr-picture [image]="item.image" sizes="17rem" />
+              </gr-phone-frame>
+            } @else {
+              <gr-browser-frame
+                [variant]="project().device === 'tv' ? 'tv' : 'browser'"
+                [style.--frame-ratio]="ratio(item)"
+              >
+                <gr-picture [image]="item.image" sizes="(min-width: 64rem) 46rem, 86vw" />
+              </gr-browser-frame>
+            }
+            <figcaption class="gallery__caption">
+              <span class="gallery__index">{{ $index + 1 }}/{{ project().gallery.length }}</span>
+              {{ item.caption }}
+            </figcaption>
+          </figure>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

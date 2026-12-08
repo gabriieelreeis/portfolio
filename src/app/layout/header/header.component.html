@@ -1,0 +1,50 @@
+<div class="bar">
+  <a class="logo" routerLink="/" [attr.aria-label]="'a11y.home' | t" (click)="closeMenu()">
+    <span aria-hidden="true">GABRIEL<span class="logo__dot">.</span>REIS</span>
+  </a>
+
+  <nav class="nav" [attr.aria-label]="'a11y.mainNav' | t">
+    <ul class="nav__list">
+      @for (item of config.nav; track item.fragment) {
+        <li>
+          <a class="nav__link" routerLink="/" [fragment]="item.fragment">{{ item.labelKey | t }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <p class="status pill pill--mint">
+    <span class="status__dot" aria-hidden="true"></span>
+    {{ 'common.available' | t }}
+  </p>
+
+  <button
+    type="button"
+    class="toggle"
+    aria-controls="menu-panel"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="toggleMenu()"
+  >
+    <span class="visually-hidden">{{ (menuOpen() ? 'a11y.closeMenu' : 'a11y.openMenu') | t }}</span>
+    <span class="toggle__icon" aria-hidden="true"></span>
+  </button>
+</div>
+
+<div class="panel" id="menu-panel" [attr.inert]="menuOpen() ? null : ''">
+  <nav [attr.aria-label]="'a11y.mainNav' | t">
+    <ul class="panel__list">
+      @for (item of config.nav; track item.fragment; let i = $index) {
+        <li class="panel__item" [style.--i]="i">
+          <a class="panel__link" routerLink="/" [fragment]="item.fragment" (click)="closeMenu()">
+            <span class="panel__index" aria-hidden="true">0{{ i + 1 }}</span>
+            {{ item.labelKey | t }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <p class="status status--panel pill pill--mint">
+    <span class="status__dot" aria-hidden="true"></span>
+    {{ 'common.available' | t }}
+  </p>
+</div>

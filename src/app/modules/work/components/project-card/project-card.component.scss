@@ -1,0 +1,105 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+
+  &.is-featured {
+    grid-column: 1 / -1;
+  }
+}
+
+.project {
+  position: relative;
+  display: grid;
+  gap: fluid(1rem, 1.5rem);
+  height: 100%;
+  padding: fluid(0.85rem, 1.25rem);
+  border-radius: $radius-lg;
+  background: $color-card;
+  @include sticker;
+  transform: perspective(70rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 320ms $ease-out,
+    box-shadow 320ms $ease-out;
+
+  @include hover {
+    box-shadow: 10px 10px 0 $color-ink;
+  }
+
+  &:focus-within {
+    @include focus-ring;
+  }
+
+  &--featured {
+    @include up('lg') {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    padding: 0.25rem 0.4rem 0.5rem;
+  }
+
+  &--featured &__body {
+    @include up('lg') {
+      padding: 1rem 1.25rem;
+      gap: 1.1rem;
+    }
+  }
+
+  &__title {
+    font-size: fluid(1.25rem, 2.25rem);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  &--featured &__title {
+    @include up('lg') {
+      font-size: fluid(2rem, 3.25rem);
+    }
+  }
+
+  // The whole card is one link target.
+  &__link {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__tagline {
+    max-width: 32rem;
+  }
+
+  .pill-list {
+    padding-right: 3.25rem;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: fluid(1rem, 1.5rem);
+    bottom: fluid(1rem, 1.5rem);
+    --sticker-size: #{fluid(2.25rem, 3rem)};
+    transition:
+      transform $duration-base $ease-bounce,
+      rotate $duration-base $ease-bounce;
+  }
+
+  @include hover {
+    .project__arrow {
+      transform: translate3d(4px, -4px, 0);
+      rotate: 12deg;
+    }
+  }
+}

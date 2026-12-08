@@ -1,4 +1,6 @@
-node_modules
-# Ignore artifacts:
-build
-coverage
+/dist
+/.angular
+/coverage
+/node_modules
+package-lock.json
+src/assets/i18n/*.json

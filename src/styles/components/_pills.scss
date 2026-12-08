@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: $radius-pill;
+  @include hard-border;
+  border-width: 2px;
+  background: $color-paper;
+  color: $color-ink;
+  @include mono;
+  white-space: nowrap;
+
+  @each $name in ('cobalt', 'tangerine', 'sun', 'mint', 'pink', 'ink', 'card') {
+    &--#{$name} {
+      background: color($name);
+      color: on-color($name);
+    }
+  }
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  @include mono;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}

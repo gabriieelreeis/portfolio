@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+.card {
+  border-radius: $radius-lg;
+  background: $color-card;
+  @include sticker;
+}
+
+@each $name, $value in $palette {
+  .bg-#{$name} {
+    background-color: $value;
+    color: on-color($name);
+  }
+}
+
+.grid-paper {
+  @include grid-paper;
+}
+
+.section {
+  position: relative;
+  padding-block: fluid(4.5rem, 9rem);
+}
+
+.container {
+  @include container;
+}

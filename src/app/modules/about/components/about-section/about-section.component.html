@@ -1,0 +1,62 @@
+<section class="about section" id="sobre" aria-labelledby="about-title">
+  <div class="about__inner">
+    <div class="about__text">
+      <gr-section-heading
+        index="01"
+        [eyebrow]="'about.eyebrow' | t"
+        [heading]="'about.title' | t"
+        headingId="about-title"
+        tone="sun"
+      />
+
+      <p class="about__statement" [grSplitText]="'about.statement' | t"></p>
+
+      <div class="about__paragraphs">
+        @for (paragraph of paragraphs; track $index) {
+          <p grReveal="rise" [grRevealDelay]="$index * 90">{{ paragraph }}</p>
+        }
+      </div>
+
+      <h3 class="visually-hidden">{{ 'about.factsTitle' | t }}</h3>
+      <ul class="about__facts">
+        @for (fact of facts; track fact.label) {
+          <li
+            class="about__fact"
+            [class]="'bg-' + fact.color"
+            grReveal="pop"
+            [grRevealDelay]="$index * 110"
+          >
+            {{ fact.label }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="about__visual">
+      <span class="about__block" aria-hidden="true" [grParallax]="-0.1"></span>
+      <div class="about__portrait" grReveal="slide-right" [grParallax]="0.05">
+        <gr-picture [image]="portrait()" sizes="(min-width: 64rem) 30rem, 86vw" />
+      </div>
+      <figure class="about__snapshot" grDraggable grReveal="pop" [grRevealDelay]="300">
+        <div class="about__snapshot-image">
+          <gr-picture [image]="snapshot()" sizes="10rem" />
+        </div>
+        <figcaption>BH, Brasil</figcaption>
+      </figure>
+      <gr-sticker
+        class="about__flower"
+        shape="flower"
+        color="pink"
+        [grParallax]="0.25"
+        [grParallaxRotate]="120"
+      />
+      <gr-sticker
+        class="about__spark"
+        shape="spark"
+        color="sun"
+        [grParallax]="-0.3"
+        [grParallaxRotate]="-160"
+      />
+    </div>
+  </div>
+</section>

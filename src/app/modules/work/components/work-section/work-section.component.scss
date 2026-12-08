@@ -1,0 +1,99 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.work {
+  background: $color-paper;
+
+  &__inner {
+    @include container;
+    display: grid;
+    gap: fluid(2.5rem, 4rem);
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  &__count {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: fluid(6.5rem, 9rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: $color-pink;
+    @include sticker;
+    @include mono;
+    font-size: 0.6875rem;
+    text-align: center;
+
+    span {
+      font-family: $font-display;
+      font-weight: 900;
+      font-size: fluid(2.25rem, 3.5rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: fluid(1.5rem, 2.25rem);
+
+    @include up('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__item--featured {
+    @include up('md') {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__cta {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    align-content: center;
+    justify-items: start;
+    height: 100%;
+    min-height: 20rem;
+    padding: fluid(1.5rem, 2.5rem);
+    border-radius: $radius-lg;
+    background: $color-tangerine;
+    @include sticker;
+    transition:
+      transform $duration-fast $ease-out,
+      box-shadow $duration-fast $ease-out;
+
+    @include hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 10px 10px 0 $color-ink;
+    }
+  }
+
+  &__cta-sticker {
+    --sticker-size: #{fluid(4rem, 6rem)};
+    rotate: -10deg;
+  }
+
+  &__cta-title {
+    @include display;
+    font-size: fluid(1.75rem, 3rem);
+    line-height: 1;
+  }
+
+  &__cta-lead {
+    max-width: 24rem;
+    font-size: 1.0625rem;
+  }
+}

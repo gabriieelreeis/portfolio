@@ -1,0 +1,119 @@
+<article class="detail">
+  <header class="detail__hero" [class]="'bg-' + project().color">
+    <div class="detail__hero-inner">
+      <a class="detail__back pill pill--card" routerLink="/" fragment="trabalhos">
+        <span aria-hidden="true">←</span> {{ 'common.backToWork' | t }}
+      </a>
+
+      <p class="eyebrow">{{ project().category }}</p>
+      <h1 class="detail__title" [grSplitText]="project().name"></h1>
+      <p class="detail__summary">{{ project().summary }}</p>
+
+      <dl class="detail__meta">
+        @for (entry of meta(); track entry.label) {
+          <div class="detail__meta-item">
+            <dt>{{ entry.label }}</dt>
+            <dd>{{ entry.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    <div class="detail__cover">
+      <gr-project-cover
+        [project]="project()"
+        layout="hero"
+        [priority]="true"
+        [style.view-transition-name]="'project-cover'"
+      />
+    </div>
+  </header>
+
+  <div class="detail__body">
+    <section class="detail__block" aria-labelledby="problem-title">
+      <h2 class="detail__heading" id="problem-title" grReveal="rise">
+        <span class="pill pill--tangerine">01</span> {{ 'project.problem' | t }}
+      </h2>
+      <p class="detail__text" grReveal="rise" [grRevealDelay]="80">{{ project().problem }}</p>
+    </section>
+
+    <section class="detail__block" aria-labelledby="solution-title">
+      <h2 class="detail__heading" id="solution-title" grReveal="rise">
+        <span class="pill pill--mint">02</span> {{ 'project.solution' | t }}
+      </h2>
+      <p class="detail__text" grReveal="rise" [grRevealDelay]="80">{{ project().solution }}</p>
+    </section>
+
+    <section class="detail__block" aria-labelledby="features-title">
+      <h2 class="detail__heading" id="features-title" grReveal="rise">
+        <span class="pill pill--sun">03</span> {{ 'project.features' | t }}
+      </h2>
+      <ul class="detail__list">
+        @for (feature of project().features; track feature) {
+          <li grReveal="rise" [grRevealDelay]="$index * 50">{{ feature }}</li>
+        }
+      </ul>
+    </section>
+
+    @if (project().highlights; as highlights) {
+      <section class="detail__block" aria-labelledby="highlights-title">
+        <h2 class="detail__heading" id="highlights-title" grReveal="rise">
+          <span class="pill pill--pink">04</span> {{ 'project.highlights' | t }}
+        </h2>
+        <ul class="detail__list detail__list--cards">
+          @for (highlight of highlights; track highlight) {
+            <li grReveal="rise" [grRevealDelay]="$index * 70">{{ highlight }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    <section class="detail__block" aria-labelledby="tech-title">
+      <h2 class="detail__heading" id="tech-title" grReveal="rise">
+        <span class="pill pill--cobalt">{{ project().highlights ? '05' : '04' }}</span>
+        {{ 'project.technologies' | t }}
+      </h2>
+      <ul class="pill-list detail__tech">
+        @for (technology of project().technologies; track technology) {
+          <li class="pill pill--card" grReveal="pop" [grRevealDelay]="$index * 40">
+            {{ technology }}
+          </li>
+        }
+      </ul>
+      @if (project().repoUrl; as repoUrl) {
+        <a class="btn" [href]="repoUrl" target="_blank" rel="noopener noreferrer">
+          {{ 'project.code' | t }}
+          <span class="btn__icon" aria-hidden="true">↗</span>
+          <span class="visually-hidden">({{ 'a11y.externalLink' | t }})</span>
+        </a>
+      }
+    </section>
+  </div>
+
+  <gr-project-gallery [project]="project()" />
+
+  @if (project().note; as note) {
+    <p class="detail__note">{{ note }}</p>
+  }
+
+  <section class="detail__quote" aria-labelledby="quote-title">
+    <gr-sticker class="detail__quote-sticker" shape="smile" color="sun" grDraggable />
+    <h2 class="detail__quote-title" id="quote-title" [grSplitText]="'project.quoteTitle' | t"></h2>
+    <a class="btn btn--primary btn--large" routerLink="/" fragment="contato">
+      {{ 'common.requestQuote' | t }}
+      <span class="btn__icon" aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <a
+    class="detail__next"
+    [class]="'bg-' + next().color"
+    [routerLink]="['/trabalhos', next().slug]"
+    (click)="activateNext()"
+    data-cursor="view"
+  >
+    <span class="eyebrow">{{ 'common.nextProject' | t }}</span>
+    <span class="detail__next-name">{{ next().name }}</span>
+    <span class="detail__next-arrow" aria-hidden="true">→</span>
+  </a>
+</article>

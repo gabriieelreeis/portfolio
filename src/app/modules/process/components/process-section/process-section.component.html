@@ -1,0 +1,31 @@
+<section class="process section" id="processo" aria-labelledby="process-title">
+  <div class="process__inner">
+    <div class="process__head">
+      <gr-section-heading
+        index="04"
+        [eyebrow]="'process.eyebrow' | t"
+        [heading]="'process.title' | t"
+        [lead]="'process.lead' | t"
+        headingId="process-title"
+        tone="card"
+      />
+      <gr-sticker
+        class="process__sticker"
+        shape="asterisk"
+        color="cobalt"
+        [grParallax]="0"
+        [grParallaxRotate]="220"
+      />
+    </div>
+
+    <ol class="process__steps">
+      @for (step of steps; track step.title) {
+        <li class="process__step" [class]="'bg-' + step.color" [style.--i]="$index">
+          <span class="process__number" aria-hidden="true">0{{ $index + 1 }}</span>
+          <h3 class="process__title">{{ step.title }}</h3>
+          <p class="process__description">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

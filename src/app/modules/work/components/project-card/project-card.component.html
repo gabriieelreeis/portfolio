@@ -1,0 +1,38 @@
+<article
+  class="project"
+  [class.project--featured]="project().featured"
+  grTilt
+  grReveal="rise"
+  data-cursor="view"
+>
+  <gr-project-cover
+    class="project__cover"
+    [project]="project()"
+    [layout]="project().featured ? 'featured' : 'card'"
+    [style.view-transition-name]="active() ? 'project-cover' : null"
+  />
+
+  <div class="project__body">
+    <p class="eyebrow">
+      <span>{{ number() }}</span>
+      <span aria-hidden="true">/</span>
+      <span>{{ project().category }}</span>
+    </p>
+
+    <h3 class="project__title">
+      <a class="project__link" [routerLink]="['/trabalhos', project().slug]" (click)="activate()">
+        {{ project().name }}
+      </a>
+    </h3>
+
+    <p class="project__tagline">{{ project().tagline }}</p>
+
+    <ul class="pill-list" [attr.aria-label]="'a11y.techList' | t">
+      @for (technology of technologies(); track technology) {
+        <li class="pill">{{ technology }}</li>
+      }
+    </ul>
+  </div>
+
+  <gr-sticker class="project__arrow" shape="arrow" color="sun" />
+</article>

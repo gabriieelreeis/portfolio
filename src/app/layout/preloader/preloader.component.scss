@@ -1,0 +1,72 @@
+@use 'abstracts' as *;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-preloader;
+  pointer-events: none;
+
+  &__bars {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  &__bar {
+    transition: transform 700ms $ease-in-out;
+    transition-delay: calc(var(--i) * 70ms);
+    transform-origin: top;
+  }
+
+  &__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: $color-ink;
+    transition:
+      opacity 240ms linear,
+      transform 500ms $ease-in-out;
+  }
+
+  &__name {
+    padding: 0.6rem 0.9rem;
+    border-radius: $radius-sm;
+    background: $color-ink;
+    color: $color-paper;
+    font-family: $font-display;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: -0.03em;
+    rotate: -3deg;
+
+    span {
+      color: $color-sun;
+    }
+  }
+
+  &__count {
+    font-family: $font-display;
+    font-weight: 900;
+    font-size: fluid(5rem, 12rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+    -webkit-text-stroke: 3px $color-ink;
+    color: $color-paper;
+    paint-order: stroke fill;
+  }
+
+  &.is-leaving &__bar {
+    transform: translate3d(0, -101%, 0);
+  }
+
+  &.is-leaving &__content {
+    opacity: 0;
+    transform: translate3d(0, -3rem, 0);
+  }
+}

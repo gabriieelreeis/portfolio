@@ -1,0 +1,29 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'tokens';
+@use 'breakpoints';
+
+@function color($name) {
+  @if not map.has-key(tokens.$palette, $name) {
+    @error 'Unknown color "#{$name}".';
+  }
+  @return map.get(tokens.$palette, $name);
+}
+
+@function on-color($name) {
+  @return map.get(tokens.$on-palette, $name);
+}
+
+@function breakpoint($name) {
+  @if not map.has-key(breakpoints.$breakpoints, $name) {
+    @error 'Unknown breakpoint "#{$name}".';
+  }
+  @return map.get(breakpoints.$breakpoints, $name);
+}
+
+// Fluid value between two viewport widths (all values in rem).
+@function fluid($min, $max, $from: 22.5rem, $to: 90rem) {
+  $slope: math.div($max - $min, $to - $from);
+  $intercept: $min - $slope * $from;
+  @return clamp(#{$min}, #{$intercept} + #{$slope * 100}vw, #{$max});
+}

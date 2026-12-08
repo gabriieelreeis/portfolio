@@ -1,46 +1,139 @@
-# Getting Started with Create React App
+# Gabriel Reis — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app), using the [Redux](https://redux.js.org/) and [Redux Toolkit](https://redux-toolkit.js.org/) TS template.
+Personal portfolio of Gabriel Reis, full stack mobile and web developer.
+Single page with sections plus one detail page per project, built with Angular.
 
-## Available Scripts
+- **Stack:** Angular 22 (NgModules, signals, zoneless), TypeScript strict, SCSS
+- **Output:** static build, no SSR, no service worker
+- **Domain:** https://gabrielreis.dev.br (GitHub Pages of this repository)
 
-In the project directory, you can run:
+## Getting started
 
-### `npm start`
+```bash
+npm ci            # install the exact versions from package-lock.json
+npm start         # dev server at http://localhost:4200
+npm run start:lan # dev server reachable from the local network
+npm run build     # production build in dist/portfolio/browser (+ 404.html and project pages)
+npm run lint      # ESLint (angular-eslint) on .ts and .html
+npm test          # unit tests (Vitest)
+npm run format    # Prettier
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Node 22+ and npm 11+ are required.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Project structure
 
-### `npm test`
+```
+src/
+├── app/
+│   ├── core/                 Singletons, imported once by AppModule
+│   │   ├── config/           Site config (name, contacts, socials, nav) + contact links
+│   │   ├── i18n/             Typed translation service over assets/i18n
+│   │   ├── motion/           Reduced motion preference and intro state
+│   │   ├── scroll/           Smooth scroll (Lenis) and anchor/route scrolling
+│   │   ├── seo/              Title, description, canonical and Open Graph per page
+│   │   └── viewport/         Shared IntersectionObserver
+│   ├── layout/               Shell: header, footer, preloader, cursor, main layout
+│   ├── shared/               Reusable, stateless building blocks
+│   │   ├── components/       picture, phone-frame, browser-frame, sticker, marquee, section-heading
+│   │   ├── directives/       reveal, split-text, parallax, tilt, draggable
+│   │   ├── pipes/            translate (`t`)
+│   │   └── types/
+│   ├── modules/              One module per area of the site
+│   │   ├── home/             Home page (route "/") and hero
+│   │   ├── about/            About section
+│   │   ├── services/         Services section, cards and technology lists
+│   │   ├── work/             Project data, cards, covers and the work section
+│   │   ├── process/          Work process section
+│   │   ├── contact/          Contact section
+│   │   ├── project-detail/   Lazy route "/trabalhos/:slug"
+│   │   └── not-found/        Lazy 404 route
+│   ├── app.module.ts
+│   └── app-routing.module.ts
+├── assets/
+│   ├── fonts/                Self-hosted fonts (OFL, see fonts/README.md)
+│   ├── i18n/pt-BR.json       Interface texts
+│   └── images/               Project screens and photos (webp + avif)
+├── environments/             environment.ts (production) and environment.development.ts
+├── styles/
+│   ├── abstracts/            Tokens, breakpoints, functions and mixins (no CSS output)
+│   ├── base/                 Fonts, root variables, reset, typography
+│   ├── components/           Global classes: buttons, pills, surfaces
+│   └── utilities/            Accessibility helpers and motion utilities
+└── styles.scss
+public/                       Copied as is: CNAME, robots.txt, sitemap.xml, icons, og-image
+tools/postbuild.mjs           Writes 404.html and one entry page per project after the build
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Conventions
 
-### `npm run build`
+- **NgModules** with `standalone: false`. `CoreModule`, `SharedModule` and `LayoutModule`, plus
+  one module per site area. Routed pages that are not needed for the first paint are lazy loaded.
+- **Separate files:** every component has its own `.ts`, `.html` and `.scss`
+  (`templateUrl` / `styleUrl`; inline templates and styles are blocked by ESLint).
+- One component, directive, pipe or service per file, in kebab-case
+  (`project-card.component.ts`). Types live in `<name>.types.ts` or `models/`,
+  constants in `<name>.constants.ts`, static content in `data/`.
+- **Signals** (`input()`, `signal`, `computed`, `effect`), `inject()`, the built-in control flow
+  (`@if`, `@for`, `@switch`) and `ChangeDetectionStrategy.OnPush` everywhere.
+- **Path aliases:** `@core`, `@shared`, `@layout/*`, `@modules/*`, `@env/*`, `@assets/*`.
+- **Styles:** design tokens in `src/styles/abstracts`. Component stylesheets start with
+  `@use 'abstracts' as *;` and use the mixins (`up()`, `down()`, `hover`, `motion`, `sticker`...).
+- **Texts:** interface strings in `src/assets/i18n/pt-BR.json` (pipe `t`); project and section
+  content in typed data files (`modules/*/data`). Site-wide links and contacts in
+  `core/config/site.config.ts`.
+- Code, file names and commits in English; site content in Brazilian Portuguese.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Content
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| What                            | Where                                          |
+| ------------------------------- | ---------------------------------------------- |
+| Name, e-mail, WhatsApp, socials | `src/app/core/config/site.config.ts`           |
+| Interface texts                 | `src/assets/i18n/pt-BR.json`                   |
+| Projects (texts, tech, gallery) | `src/app/modules/work/data/projects.data.ts`   |
+| Services and technologies       | `src/app/modules/services/data/`               |
+| About and process               | `src/app/modules/about/data/`, `process/data/` |
+| SEO defaults, JSON-LD, CSP      | `src/index.html`                               |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To add a project: export the screens as `webp` and `avif` to
+`src/assets/images/projects/<slug>/`, add an entry to `projects.data.ts` and the URL to
+`public/sitemap.xml`.
 
-### `npm run eject`
+## Animation and accessibility
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- CSS, the Web Animations API and the View Transitions API (through the Angular router).
+  The only extra library is [Lenis](https://github.com/darkroomengineering/lenis) (MIT) for
+  smooth scrolling, enabled on mouse devices only.
+- `prefers-reduced-motion` is respected and can also be toggled in the footer. The calm version
+  has no preloader, no smooth scroll, no parallax and no entrance animations.
+- Keyboard: skip link, visible focus, mobile menu with `inert` background and `Escape` to close.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Security
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The site is static and collects nothing.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- No service worker and no PWA manifest.
+- No third-party scripts, fonts or requests. Everything is served from the same origin.
+- Strict Content Security Policy in `src/index.html` (`script-src 'self'`, no inline scripts).
+- Browser storage: a single `localStorage` key, `gr-reduced-motion`, written only when the
+  visitor uses the motion toggle.
+- Templates never use `innerHTML`.
 
-## Learn More
+## Publishing
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `master`
+(or manually through "Run workflow"). It runs `npm ci`, lint, tests and the build, then uploads
+`dist/portfolio/browser`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+One-time setup:
+
+1. Repository **Settings → Pages → Source: GitHub Actions**.
+2. DNS for `gabrielreis.dev.br`: `A` records for the apex pointing to `185.199.108.153`,
+   `185.199.109.153`, `185.199.110.153` and `185.199.111.153`; `CNAME` for `www` pointing to
+   `gabriieelreeis.github.io`.
+3. **Settings → Pages → Custom domain:** `gabrielreis.dev.br`, then enable **Enforce HTTPS**.
+
+`public/CNAME` keeps the custom domain. After the Angular build, `tools/postbuild.mjs` writes
+`404.html` (a copy of `index.html`, so any unknown path still boots the app) and
+`trabalhos/<slug>.html` for every project, so direct links such as `/trabalhos/mei-facil`
+answer 200 with their own title, description and Open Graph tags.

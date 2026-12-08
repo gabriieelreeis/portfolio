@@ -1,0 +1,108 @@
+{
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo",
+    "mainNav": "Navegação principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "home": "Gabriel Reis, voltar ao início",
+    "externalLink": "abre em nova aba",
+    "techList": "Tecnologias",
+    "gallery": "Galeria de telas do projeto",
+    "socialNav": "Redes sociais"
+  },
+  "nav": {
+    "about": "Sobre",
+    "services": "Serviços",
+    "work": "Trabalhos",
+    "process": "Processo",
+    "contact": "Contato"
+  },
+  "common": {
+    "available": "Disponível para projetos",
+    "requestQuote": "Pedir orçamento",
+    "seeWork": "Ver trabalhos",
+    "backToWork": "Todos os trabalhos",
+    "nextProject": "Próximo projeto",
+    "backToTop": "Voltar ao topo",
+    "drag": "arraste",
+    "view": "ver",
+    "loading": "Carregando"
+  },
+  "hero": {
+    "role": "desenvolvedor full stack mobile e web",
+    "tagFullStack": "Dev full stack",
+    "tagMobile": "Mobile",
+    "tagWeb": "Web",
+    "lead": "Crio apps, sites e e-commerce do zero à publicação. Especialista em Flutter, com React, React Native, Angular, Vue, Node.js e PHP na bagagem.",
+    "badge": "Flutter de ponta a ponta",
+    "photoAlt": "Gabriel Reis de boné, sentado à mesa, usando o celular"
+  },
+  "about": {
+    "eyebrow": "Sobre mim",
+    "title": "Curioso desde o primeiro computador",
+    "statement": "Sou o Gabriel, desenvolvedor full stack de Belo Horizonte. Transformo ideias em apps, sites e lojas que funcionam de verdade.",
+    "photoAlt": "Gabriel Reis sentado no sofá, com a mão no queixo",
+    "factsTitle": "Fatos rápidos"
+  },
+  "services": {
+    "eyebrow": "Serviços",
+    "title": "O que eu faço por você",
+    "lead": "Do primeiro rascunho à publicação, cuido do aplicativo, do site e do que roda por trás deles.",
+    "techTitle": "Tecnologias do dia a dia"
+  },
+  "work": {
+    "eyebrow": "Trabalhos",
+    "title": "Projetos que saíram do papel",
+    "lead": "Apps de campo que funcionam sem internet, streaming para TV, emissão de nota fiscal pelo celular e mais.",
+    "countLabel": "projetos",
+    "ctaTitle": "O próximo pode ser o seu",
+    "ctaLead": "Conte a sua ideia e eu respondo com um caminho simples."
+  },
+  "project": {
+    "problem": "O problema",
+    "solution": "A solução",
+    "features": "O que o projeto faz",
+    "technologies": "Tecnologias",
+    "status": "Situação",
+    "role": "Meu papel",
+    "platforms": "Plataformas",
+    "year": "Ano",
+    "gallery": "Galeria",
+    "galleryHint": "Arraste ou use as setas para ver todas as telas",
+    "previous": "Tela anterior",
+    "next": "Próxima tela",
+    "highlights": "Desafios técnicos",
+    "code": "Ver código no GitHub",
+    "quoteTitle": "Precisa de algo parecido?"
+  },
+  "process": {
+    "eyebrow": "Processo",
+    "title": "Como eu trabalho",
+    "lead": "Sem mistério: você sabe o que vai receber, quando e como acompanhar."
+  },
+  "contact": {
+    "eyebrow": "Contato",
+    "title": "Vamos tirar o seu projeto do papel?",
+    "lead": "Conte a sua ideia. Respondo com um caminho simples, um escopo claro e um prazo.",
+    "whatsapp": "Chamar no WhatsApp",
+    "email": "Enviar e-mail",
+    "marquee": "Bora conversar"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados.",
+    "localTime": "Hora em Belo Horizonte",
+    "reduceMotion": "Reduzir movimento",
+    "madeWith": "Feito em Angular, sem rastreadores."
+  },
+  "notFound": {
+    "title": "Essa página saiu do ar",
+    "lead": "O endereço não existe ou mudou de lugar.",
+    "cta": "Voltar ao início"
+  },
+  "seo": {
+    "homeTitle": "Gabriel Reis | Desenvolvedor full stack mobile e web",
+    "homeDescription": "Portfólio de Gabriel Reis, desenvolvedor full stack especialista em Flutter. Apps mobile, sites, e-commerce e sistemas web, do zero à publicação.",
+    "projectTitle": "{name} | Gabriel Reis",
+    "notFoundTitle": "Página não encontrada | Gabriel Reis"
+  }
+}

@@ -1,0 +1,26 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.heading {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 60rem;
+
+  &__eyebrow {
+    rotate: -2deg;
+  }
+
+  &__title {
+    font-size: fluid(2rem, 4.75rem);
+    line-height: 1;
+  }
+
+  &__lead {
+    max-width: 38rem;
+    font-size: fluid(1.0625rem, 1.3125rem);
+  }
+}

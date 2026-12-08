@@ -1,0 +1,101 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+  aspect-ratio: 1;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shadow,
+.ink {
+  fill: $color-ink;
+}
+
+.body {
+  fill: $color-card;
+  stroke: $color-ink;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.screen {
+  fill: $color-paper;
+  stroke: $color-ink;
+  stroke-width: 3;
+}
+
+.accent {
+  fill: $color-tangerine;
+  stroke: $color-ink;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.spark,
+.pointer {
+  fill: $color-cobalt;
+  stroke: $color-ink;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.stroke {
+  fill: none;
+  stroke: $color-ink;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.float {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  @include motion {
+    animation: icon-float 3.2s $ease-in-out infinite;
+  }
+}
+
+.bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+
+  @include motion {
+    animation: icon-bar 2.6s $ease-in-out infinite;
+
+    &--2 {
+      animation-delay: 0.25s;
+    }
+
+    &--3 {
+      animation-delay: 0.5s;
+    }
+  }
+}
+
+@keyframes icon-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-4px, -5px) rotate(-8deg);
+  }
+}
+
+@keyframes icon-bar {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.72);
+  }
+}

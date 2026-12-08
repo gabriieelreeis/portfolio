@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+:root {
+  @each $name, $value in $palette {
+    --color-#{$name}: #{$value};
+  }
+
+  --color-line: #{$color-line};
+  --font-display: #{$font-display};
+  --font-text: #{$font-text};
+  --font-mono: #{$font-mono};
+  --header-height: #{$header-height};
+  --ease-out: #{$ease-out};
+  --ease-bounce: #{$ease-bounce};
+
+  color-scheme: light;
+}
+
+// Smooth scrolling (Lenis) and scroll lock used by the mobile menu.
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+html.scroll-locked {
+  overflow: hidden;
+}

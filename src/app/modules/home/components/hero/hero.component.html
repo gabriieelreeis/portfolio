@@ -1,0 +1,52 @@
+<section class="hero" [class.is-ready]="intro.done()" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <h1 class="hero__title" id="hero-title">
+      <span class="visually-hidden">{{ config.name }}, {{ 'hero.role' | t }}</span>
+      <span class="hero__line" aria-hidden="true">
+        @for (char of firstName; track $index) {
+          <span class="hero__char" [style.--i]="$index">{{ char }}</span>
+        }
+      </span>
+      <span class="hero__line hero__line--last" aria-hidden="true">
+        <gr-sticker class="hero__star" shape="star" color="tangerine" grDraggable />
+        @for (char of lastName; track $index) {
+          <span class="hero__char hero__char--accent" [style.--i]="$index + firstName.length">
+            {{ char }}
+          </span>
+        }
+      </span>
+    </h1>
+
+    <ul class="hero__tags" aria-hidden="true">
+      <li class="hero__tag hero__tag--tangerine">{{ 'hero.tagFullStack' | t }}</li>
+      <li class="hero__tag hero__tag--sun">{{ 'hero.tagMobile' | t }}</li>
+      <li class="hero__tag hero__tag--cobalt">{{ 'hero.tagWeb' | t }}</li>
+    </ul>
+
+    <div class="hero__visual">
+      <span class="hero__hatch" aria-hidden="true" [grParallax]="-0.12"></span>
+      <span class="hero__dots" aria-hidden="true" [grParallax]="0.2"></span>
+      <div class="hero__photo" [grParallax]="0.06" [grParallaxRotate]="6">
+        <gr-picture [image]="photo()" sizes="(min-width: 64rem) 22rem, 62vw" [priority]="true" />
+      </div>
+      <p class="hero__badge" grDraggable>
+        <span>{{ 'hero.badge' | t }}</span>
+      </p>
+    </div>
+
+    <p class="hero__lead">{{ 'hero.lead' | t }}</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary btn--large" routerLink="/" fragment="contato">
+        {{ 'common.requestQuote' | t }}
+        <span class="btn__icon" aria-hidden="true">↗</span>
+      </a>
+      <a class="btn btn--large" routerLink="/" fragment="trabalhos">
+        {{ 'common.seeWork' | t }}
+        <span class="btn__icon" aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </div>
+
+  <gr-marquee class="hero__marquee" [items]="technologies" accent="sun" />
+</section>

@@ -1,0 +1,14 @@
+@if (!removed()) {
+  <div class="preloader" [class.is-leaving]="leaving()" role="status">
+    <div class="preloader__bars" aria-hidden="true">
+      @for (color of colors; track color; let i = $index) {
+        <span class="preloader__bar" [class]="'bg-' + color" [style.--i]="i"></span>
+      }
+    </div>
+    <div class="preloader__content">
+      <p class="preloader__name" aria-hidden="true">GABRIEL<span>.</span>REIS</p>
+      <p class="preloader__count" aria-hidden="true">{{ count() }}</p>
+      <span class="visually-hidden">{{ 'common.loading' | t }}</span>
+    </div>
+  </div>
+}

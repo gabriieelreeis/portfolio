@@ -1,0 +1,83 @@
+<section class="contact" id="contato" aria-labelledby="contact-title">
+  <div class="contact__marquee" aria-hidden="true">
+    <gr-marquee [items]="marquee()" accent="tangerine" [speed]="90" />
+  </div>
+
+  <div class="contact__inner">
+    <p class="contact__eyebrow pill pill--card" grReveal="pop">
+      <span>05</span>
+      <span aria-hidden="true">/</span>
+      <span>{{ 'contact.eyebrow' | t }}</span>
+    </p>
+
+    <h2 class="contact__title" id="contact-title" [grSplitText]="'contact.title' | t"></h2>
+
+    <p class="contact__lead" grReveal="rise">{{ 'contact.lead' | t }}</p>
+
+    <div class="contact__actions" grReveal="rise" [grRevealDelay]="120">
+      <a
+        class="btn btn--primary btn--large"
+        [href]="links.whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ 'contact.whatsapp' | t }}
+        <span class="btn__icon" aria-hidden="true">↗</span>
+        <span class="visually-hidden">({{ 'a11y.externalLink' | t }})</span>
+      </a>
+      <a class="btn btn--large" [href]="links.emailUrl">
+        {{ 'contact.email' | t }}
+        <span class="btn__icon" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <dl class="contact__details" grReveal="rise" [grRevealDelay]="200">
+      <div>
+        <dt>E-mail</dt>
+        <dd>
+          <a [href]="links.emailUrl">{{ config.email }}</a>
+        </dd>
+      </div>
+      <div>
+        <dt>WhatsApp</dt>
+        <dd>
+          <a [href]="links.whatsappUrl" target="_blank" rel="noopener noreferrer">
+            {{ config.whatsapp.display }}
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <nav class="contact__social" [attr.aria-label]="'a11y.socialNav' | t">
+      <ul class="pill-list">
+        @for (link of config.social; track link.id) {
+          <li>
+            <a class="contact__pill" [href]="link.url" target="_blank" rel="noopener noreferrer">
+              {{ link.label }} <span aria-hidden="true">↗</span>
+              <span class="visually-hidden">({{ 'a11y.externalLink' | t }})</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <gr-sticker
+      class="contact__sticker contact__sticker--smile"
+      shape="smile"
+      color="sun"
+      grDraggable
+    />
+    <gr-sticker
+      class="contact__sticker contact__sticker--flower"
+      shape="flower"
+      color="pink"
+      grDraggable
+    />
+    <gr-sticker
+      class="contact__sticker contact__sticker--badge"
+      shape="badge"
+      color="mint"
+      grDraggable
+    />
+  </div>
+</section>

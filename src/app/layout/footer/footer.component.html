@@ -1,0 +1,44 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__wordmark" aria-hidden="true">GABRIEL<span>.</span>REIS</p>
+
+    <div class="footer__row">
+      <p class="footer__time">
+        <span class="footer__label">{{ 'footer.localTime' | t }}</span>
+        <time>{{ localTime() }}</time>
+      </p>
+
+      <nav [attr.aria-label]="'a11y.socialNav' | t">
+        <ul class="footer__social">
+          @for (link of config.social; track link.id) {
+            <li>
+              <a class="footer__pill" [href]="link.url" target="_blank" rel="noopener noreferrer">
+                {{ link.label }}
+                <span aria-hidden="true">↗</span>
+                <span class="visually-hidden">({{ 'a11y.externalLink' | t }})</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__row footer__row--meta">
+      <p>© {{ year }} {{ config.name }}. {{ 'footer.rights' | t }} {{ 'footer.madeWith' | t }}</p>
+
+      <div class="footer__actions">
+        <button
+          type="button"
+          class="footer__pill"
+          [attr.aria-pressed]="motion.reduced()"
+          (click)="motion.toggle()"
+        >
+          {{ 'footer.reduceMotion' | t }}
+        </button>
+        <button type="button" class="footer__pill footer__pill--accent" (click)="backToTop()">
+          {{ 'common.backToTop' | t }} <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,10 @@
+<a class="skip-link" href="#conteudo" (click)="skipToContent($event)">
+  {{ 'a11y.skipToContent' | t }}
+</a>
+<gr-preloader />
+<gr-header />
+<main id="conteudo" class="main" tabindex="-1" #main>
+  <router-outlet />
+</main>
+<gr-footer />
+<gr-cursor />

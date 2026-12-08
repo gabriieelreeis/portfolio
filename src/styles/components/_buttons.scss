@@ -1,0 +1,73 @@
+@use '../abstracts' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: $radius-sm;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: center;
+  @include sticker;
+  background: $color-card;
+  color: $color-ink;
+  transition:
+    transform $duration-fast $ease-out,
+    box-shadow $duration-fast $ease-out,
+    background-color $duration-fast linear;
+
+  @include hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 $color-ink;
+  }
+
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 $color-ink;
+  }
+
+  &__icon {
+    display: inline-block;
+    transition: transform $duration-base $ease-bounce;
+  }
+
+  @include hover {
+    .btn__icon {
+      transform: translate(3px, -3px) rotate(8deg);
+    }
+  }
+
+  &--primary {
+    background: $color-ink;
+    color: $color-paper;
+    box-shadow: $shadow-offset $shadow-offset 0 $color-tangerine;
+
+    @include hover {
+      box-shadow: 8px 8px 0 $color-tangerine;
+    }
+
+    &:active {
+      box-shadow: 2px 2px 0 $color-tangerine;
+    }
+  }
+
+  &--sun {
+    background: $color-sun;
+  }
+
+  &--mint {
+    background: $color-mint;
+  }
+
+  &--large {
+    min-height: 4.25rem;
+    padding-inline: 2rem;
+    font-size: 1.0625rem;
+  }
+}

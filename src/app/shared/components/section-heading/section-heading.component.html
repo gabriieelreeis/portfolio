@@ -1,0 +1,11 @@
+<header class="heading">
+  <p class="heading__eyebrow pill" [class]="'pill--' + tone()" grReveal="pop">
+    <span>{{ index() }}</span>
+    <span aria-hidden="true">/</span>
+    <span>{{ eyebrow() }}</span>
+  </p>
+  <h2 class="heading__title" [id]="headingId()" [grSplitText]="heading()"></h2>
+  @if (lead()) {
+    <p class="heading__lead" grReveal="rise" [grRevealDelay]="160">{{ lead() }}</p>
+  }
+</header>

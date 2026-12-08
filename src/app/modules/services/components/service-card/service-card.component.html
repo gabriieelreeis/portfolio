@@ -1,0 +1,24 @@
+<article class="service" tabindex="0" [attr.aria-labelledby]="'service-' + service().id">
+  <div class="service__flip">
+    <div class="service__face service__face--front" [class]="'bg-' + service().color">
+      <span class="service__number">{{ number() }}</span>
+      <span class="service__hint" aria-hidden="true">↻</span>
+      <gr-service-icon class="service__icon" [icon]="service().icon" />
+      <h3 class="service__title" [id]="'service-' + service().id">{{ service().title }}</h3>
+    </div>
+
+    <div class="service__face service__face--back">
+      <p class="service__description">{{ service().description }}</p>
+      <ul class="service__items">
+        @for (item of service().items; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+      <ul class="pill-list" [attr.aria-label]="'a11y.techList' | t">
+        @for (technology of service().technologies; track technology) {
+          <li class="pill">{{ technology }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</article>

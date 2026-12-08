@@ -1,0 +1,39 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+  width: var(--phone-width, 15rem);
+  max-width: 100%;
+  container-type: inline-size;
+}
+
+// Sizes follow the frame width (cqw), so the same frame works from thumbnails to the gallery.
+.phone {
+  position: relative;
+  padding: 3.4cqw;
+  border-radius: 14cqw;
+  background: $color-ink;
+  @include hard-border;
+  box-shadow: var(--phone-shadow, 3cqw 3cqw 0 #{$color-ink});
+
+  &__speaker {
+    position: absolute;
+    top: 6cqw;
+    left: 50%;
+    z-index: 1;
+    width: 22%;
+    height: 2.6cqw;
+    border-radius: $radius-pill;
+    background: $color-ink;
+    transform: translateX(-50%);
+  }
+
+  &__screen {
+    overflow: hidden;
+    border-radius: 10.5cqw;
+    background: $color-card;
+    aspect-ratio: var(--phone-ratio, 9 / 19.5);
+    --picture-fit: cover;
+    --picture-position: 50% 0;
+  }
+}

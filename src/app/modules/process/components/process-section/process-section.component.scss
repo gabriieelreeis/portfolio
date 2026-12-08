@@ -1,0 +1,82 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.process {
+  background: $color-sun;
+  border-block: $border-width solid $color-ink;
+
+  &__inner {
+    @include container;
+    display: grid;
+    gap: fluid(2.5rem, 4rem);
+
+    @include up('lg') {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+    }
+  }
+
+  &__head {
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
+
+    @include up('lg') {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+    }
+  }
+
+  &__sticker {
+    --sticker-size: #{fluid(4rem, 7rem)};
+  }
+
+  &__steps {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  // Cards pile up like a deck while scrolling.
+  &__step {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem + var(--i) * 0.85rem);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+    padding: fluid(1.25rem, 2rem);
+    border-radius: $radius-lg;
+    @include sticker;
+
+    &:nth-child(odd) {
+      rotate: -0.8deg;
+    }
+
+    &:nth-child(even) {
+      rotate: 0.8deg;
+    }
+  }
+
+  &__number {
+    grid-row: span 2;
+    font-family: $font-display;
+    font-weight: 900;
+    font-size: fluid(2.25rem, 4rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  &__title {
+    font-size: fluid(1.25rem, 1.75rem);
+    line-height: 1.05;
+  }
+
+  &__description {
+    grid-column: 2;
+    max-width: 34rem;
+    padding-bottom: 0.5rem;
+  }
+}

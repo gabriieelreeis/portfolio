@@ -1,0 +1,14 @@
+<picture>
+  <source type="image/avif" [attr.srcset]="avif()" [attr.sizes]="sizes()" />
+  <source type="image/webp" [attr.srcset]="webp()" [attr.sizes]="sizes()" />
+  <img
+    [src]="fallback()"
+    [alt]="image().alt"
+    [attr.width]="image().width"
+    [attr.height]="image().height"
+    [attr.loading]="priority() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
+    decoding="async"
+    draggable="false"
+  />
+</picture>

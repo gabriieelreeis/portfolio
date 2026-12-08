@@ -1,0 +1,31 @@
+<section class="services section" id="servicos" aria-labelledby="services-title">
+  <div class="services__inner">
+    <gr-section-heading
+      index="02"
+      [eyebrow]="'services.eyebrow' | t"
+      [heading]="'services.title' | t"
+      [lead]="'services.lead' | t"
+      headingId="services-title"
+      tone="mint"
+    />
+
+    <ul class="services__grid">
+      @for (service of services; track service.id) {
+        <li grReveal="rise" [grRevealDelay]="$index * 100">
+          <gr-service-card [service]="service" [index]="$index" />
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="services__tech">
+    <h3 class="visually-hidden">{{ 'services.techTitle' | t }}</h3>
+    <gr-marquee class="services__band services__band--ink" [items]="technologies" accent="sun" />
+    <gr-marquee
+      class="services__band services__band--sun"
+      [items]="technologiesSecondary"
+      direction="right"
+      accent="cobalt"
+    />
+  </div>
+</section>

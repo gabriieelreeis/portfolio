@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: $z-preloader + 1;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-sm;
+  background: $color-ink;
+  color: $color-paper;
+  font-weight: 600;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

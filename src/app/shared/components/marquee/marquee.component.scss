@@ -1,0 +1,37 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.marquee {
+  overflow: hidden;
+
+  &__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  &__group {
+    display: flex;
+    flex: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--marquee-gap, 1.5rem);
+    padding-right: var(--marquee-gap, 1.5rem);
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: var(--marquee-size, 1.375rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+
+    gr-sticker {
+      --sticker-size: 0.9em;
+    }
+  }
+}

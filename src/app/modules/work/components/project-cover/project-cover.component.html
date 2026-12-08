@@ -1,0 +1,39 @@
+<div
+  class="cover"
+  [class]="'cover--' + layout() + ' cover--' + project().device + ' bg-' + project().color"
+  grReveal="none"
+>
+  <span class="cover__pattern" aria-hidden="true"></span>
+
+  @switch (project().device) {
+    @case ('phone') {
+      @for (item of items(); track item.image.path) {
+        <gr-phone-frame
+          class="cover__device cover__phone"
+          [class]="'cover__phone--' + ($index + 1)"
+          [style.--d]="$index"
+          [style.--phone-ratio]="ratio(item)"
+        >
+          <gr-picture
+            [image]="item.image"
+            [sizes]="sizes()"
+            [priority]="priority() && $index === 0"
+          />
+        </gr-phone-frame>
+      }
+    }
+    @default {
+      @for (item of items(); track item.image.path) {
+        <gr-browser-frame
+          class="cover__device cover__wide"
+          [variant]="project().device === 'tv' ? 'tv' : 'browser'"
+          [style.--frame-ratio]="ratio(item)"
+        >
+          <gr-picture [image]="item.image" [sizes]="sizes()" [priority]="priority()" />
+        </gr-browser-frame>
+      }
+    }
+  }
+
+  <gr-sticker class="cover__sticker" [shape]="sticker()" color="card" />
+</div>

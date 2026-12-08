@@ -1,0 +1,24 @@
+@use '../abstracts' as *;
+
+body {
+  font-family: $font-text;
+  font-size: fluid(1rem, 1.125rem);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  @include display;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 700;
+}

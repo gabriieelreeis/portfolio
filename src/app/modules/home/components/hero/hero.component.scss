@@ -1,0 +1,309 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--header-height);
+  @include grid-paper;
+  overflow: hidden;
+
+  &__inner {
+    @include container;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1.5rem;
+    padding-block: fluid(1.25rem, 2rem) fluid(1.75rem, 2.5rem);
+
+    @include up('lg') {
+      grid-template-columns: minmax(0, 1fr) clamp(18rem, 24vw, 23rem);
+      grid-template-areas:
+        'title title'
+        'tags visual'
+        'lead visual'
+        'actions visual';
+      column-gap: 3rem;
+      align-items: start;
+    }
+  }
+
+  &__title {
+    font-size: min(#{fluid(3.45rem, 11.25rem)}, 17.5vh);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    user-select: none;
+
+    @include up('lg') {
+      grid-area: title;
+    }
+  }
+
+  &__line {
+    display: flex;
+    align-items: center;
+    overflow: clip;
+    overflow-clip-margin: 0.4em;
+    padding-block: 0.04em;
+
+    &--last {
+      gap: 0.12em;
+      padding-left: 0.05em;
+
+      @include up('md') {
+        padding-left: 0.9em;
+      }
+    }
+  }
+
+  &__char {
+    display: inline-block;
+    transition:
+      transform 500ms $ease-bounce,
+      color $duration-fast linear;
+
+    &--accent {
+      color: $color-cobalt;
+    }
+
+    @include hover {
+      transform: translate3d(0, -0.06em, 0) rotate(-5deg);
+      color: $color-tangerine;
+    }
+  }
+
+  &__star {
+    --sticker-size: 0.72em;
+    rotate: -8deg;
+    margin-right: 0.04em;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+
+    @include up('lg') {
+      grid-area: tags;
+      margin-top: 0.5rem;
+    }
+  }
+
+  &__tag {
+    padding: 0.55rem 1rem;
+    border-radius: $radius-pill;
+    @include sticker(5px);
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: fluid(0.875rem, 1.3125rem);
+    letter-spacing: -0.03em;
+
+    &--tangerine {
+      background: $color-tangerine;
+      --rotate: -2deg;
+    }
+
+    &--sun {
+      background: $color-sun;
+      --rotate: 1.5deg;
+    }
+
+    &--cobalt {
+      background: $color-cobalt;
+      color: $color-paper;
+      --rotate: -1deg;
+    }
+
+    rotate: var(--rotate);
+  }
+
+  &__visual {
+    position: relative;
+    justify-self: center;
+    width: min(62vw, 19rem);
+    margin-block: 1rem 0.5rem;
+
+    @include up('lg') {
+      grid-area: visual;
+      justify-self: end;
+      width: 100%;
+      margin-top: -6.5rem;
+    }
+  }
+
+  &__photo {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: $radius-lg;
+    background: $color-pink;
+    @include sticker(8px);
+    rotate: 5deg;
+    --picture-position: 46% 22%;
+
+    // Duotone: grayscale photo multiplied over pink, shadows lifted to cobalt.
+    gr-picture {
+      position: absolute;
+      inset: 0;
+      filter: grayscale(1) contrast(1.2);
+      mix-blend-mode: multiply;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #1b2fb8;
+      mix-blend-mode: lighten;
+      pointer-events: none;
+    }
+  }
+
+  &__hatch {
+    position: absolute;
+    top: -9%;
+    right: -9%;
+    z-index: 1;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: $radius-lg;
+    @include hatch;
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: -6%;
+    left: -14%;
+    z-index: 1;
+    width: 46%;
+    aspect-ratio: 4 / 3;
+    @include dots;
+  }
+
+  &__badge {
+    position: absolute;
+    bottom: -7%;
+    left: -12%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 39%;
+    aspect-ratio: 1;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: $color-sun;
+    @include sticker(5px);
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: clamp(0.625rem, 0.95vw + 0.3rem, 0.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: center;
+    rotate: -12deg;
+  }
+
+  &__lead {
+    max-width: 30rem;
+    font-size: fluid(1.0625rem, 1.25rem);
+
+    @include up('lg') {
+      grid-area: lead;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    @include up('lg') {
+      grid-area: actions;
+    }
+
+    @include down('sm') {
+      .btn {
+        flex: 1 1 100%;
+      }
+    }
+  }
+
+  &__marquee {
+    position: relative;
+    z-index: 3;
+    padding-block: 0.9rem;
+    background: $color-cobalt;
+    color: $color-paper;
+    border-block: $border-width solid $color-ink;
+  }
+}
+
+// Entrance: letters drop in one by one once the opening curtain lifts. The text and the photo
+// stay painted under the curtain (transform only, no fade), so the content is ready on reveal.
+@include motion {
+  .hero__char {
+    transform: translate3d(0, -130%, 0) rotate(-12deg);
+  }
+
+  .hero__tag {
+    transform: translate3d(0, 1.25rem, 0) scale(0.8);
+  }
+
+  .hero__visual {
+    transform: translate3d(0, 2.5rem, 0) rotate(-6deg) scale(0.94);
+  }
+
+  .hero__star {
+    transform: scale(0) rotate(-180deg);
+  }
+
+  .hero.is-ready {
+    .hero__char {
+      transform: none;
+      transition:
+        transform 900ms $ease-bounce calc(var(--i) * 55ms + 120ms),
+        color $duration-fast linear;
+
+      @include hover {
+        transform: translate3d(0, -0.06em, 0) rotate(-5deg);
+        transition:
+          transform 400ms $ease-bounce,
+          color $duration-fast linear;
+      }
+    }
+
+    .hero__tag,
+    .hero__visual,
+    .hero__star {
+      transform: none;
+      transition: transform 800ms $ease-bounce var(--delay, 600ms);
+    }
+
+    .hero__star {
+      --delay: 520ms;
+    }
+
+    .hero__tag:nth-child(2) {
+      --delay: 680ms;
+    }
+
+    .hero__tag:nth-child(3) {
+      --delay: 760ms;
+    }
+
+    .hero__visual {
+      --delay: 500ms;
+    }
+
+    .hero__badge {
+      animation: float 5s $ease-in-out 1.6s infinite;
+    }
+  }
+}
