@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Manual only. Today the site is published by hand to the user site repository
+# (see README). This workflow is for the future custom domain.
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 
 permissions:

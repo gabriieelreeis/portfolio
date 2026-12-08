@@ -1,18 +1,26 @@
 // Static hosting helpers for GitHub Pages, run after `ng build`:
+// 0. Site address: replaces the __SITE_URL__ token in index.html, sitemap.xml and robots.txt.
 // 1. 404.html: copy of index.html, so unknown paths still boot the app (which shows its 404).
 // 2. trabalhos/<slug>.html: one entry page per project with its own title, description and
 //    Open Graph tags, so direct links answer 200 and link previews show the right project.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
-const SITE_URL = 'https://gabrielreis.dev.br';
 const SITE_NAME = 'Gabriel Reis';
+const SITE_URL_TOKEN = '__SITE_URL__';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/portfolio/browser/', root);
 
-const index = await readFile(new URL('index.html', dist), 'utf8');
+// The public address lives in one place: src/environments/site.json.
+const site = JSON.parse(await readFile(new URL('src/environments/site.json', root), 'utf8'));
+const SITE_URL = site.url.replace(/\/$/, '');
+
+const withSiteUrl = (text) => text.replaceAll(SITE_URL_TOKEN, SITE_URL);
+
+const index = withSiteUrl(await readFile(new URL('index.html', dist), 'utf8'));
 const data = await readFile(new URL('src/app/modules/work/data/projects.data.ts', root), 'utf8');
-const sitemap = await readFile(new URL('public/sitemap.xml', root), 'utf8');
+const sitemap = withSiteUrl(await readFile(new URL('public/sitemap.xml', root), 'utf8'));
+const robots = withSiteUrl(await readFile(new URL('public/robots.txt', root), 'utf8'));
 
 const escapeHtml = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -62,7 +70,14 @@ function pageFor({ slug, name, summary }) {
   return html;
 }
 
+if (index.includes(SITE_URL_TOKEN) || !index.includes(`${SITE_URL}/`)) {
+  throw new Error('postbuild: the site address was not applied to index.html');
+}
+
+await writeFile(new URL('index.html', dist), index);
 await writeFile(new URL('404.html', dist), index);
+await writeFile(new URL('sitemap.xml', dist), sitemap);
+await writeFile(new URL('robots.txt', dist), robots);
 await mkdir(new URL('trabalhos/', dist), { recursive: true });
 
 for (const project of projects) {
@@ -73,4 +88,4 @@ for (const project of projects) {
   await writeFile(new URL(`trabalhos/${project.slug}.html`, dist), pageFor(project));
 }
 
-console.log(`postbuild: 404.html and ${projects.length} project pages written`);
+console.log(`postbuild: ${SITE_URL} | 404.html and ${projects.length} project pages written`);

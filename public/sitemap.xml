@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gabrielreis.dev.br/</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/diario-de-obra</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/beneficiamento</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/mei-facil</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/streaming-tv</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/yt-essentials</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/simulador-de-emprestimo</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/hora-do-lixo</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/app-beba</loc></url>
-  <url><loc>https://gabrielreis.dev.br/trabalhos/star-wars</loc></url>
+  <url><loc>__SITE_URL__/</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/diario-de-obra</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/beneficiamento</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/mei-facil</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/streaming-tv</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/yt-essentials</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/simulador-de-emprestimo</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/hora-do-lixo</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/app-beba</loc></url>
+  <url><loc>__SITE_URL__/trabalhos/star-wars</loc></url>
 </urlset>

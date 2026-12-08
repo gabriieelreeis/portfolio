@@ -5,7 +5,9 @@ Single page with sections plus one detail page per project, built with Angular.
 
 - **Stack:** Angular 22 (NgModules, signals, zoneless), TypeScript strict, SCSS
 - **Output:** static build, no SSR, no service worker
-- **Domain:** https://gabrielreis.dev.br (GitHub Pages of this repository)
+- **Address:** https://gabriieelreeis.github.io/ (served by the
+  [gabriieelreeis.github.io](https://github.com/gabriieelreeis/gabriieelreeis.github.io)
+  repository)
 
 ## Getting started
 
@@ -61,7 +63,7 @@ src/
 │   ├── components/           Global classes: buttons, pills, surfaces
 │   └── utilities/            Accessibility helpers and motion utilities
 └── styles.scss
-public/                       Copied as is: CNAME, robots.txt, sitemap.xml, icons, og-image
+public/                       Copied as is: robots.txt, sitemap.xml, icons, og-image
 tools/postbuild.mjs           Writes 404.html and one entry page per project after the build
 ```
 
@@ -94,6 +96,7 @@ tools/postbuild.mjs           Writes 404.html and one entry page per project aft
 | Services and technologies       | `src/app/modules/services/data/`               |
 | About and process               | `src/app/modules/about/data/`, `process/data/` |
 | SEO defaults, JSON-LD, CSP      | `src/index.html`                               |
+| Public address of the site      | `src/environments/site.json`                   |
 
 To add a project: export the screens as `webp` and `avif` to
 `src/assets/images/projects/<slug>/`, add an entry to `projects.data.ts` and the URL to
@@ -110,35 +113,48 @@ To add a project: export the screens as `webp` and `avif` to
 
 ## Security
 
-The site is static and collects nothing.
+The site is static and collects nothing. It shares its origin
+(`https://gabriieelreeis.github.io`) with other apps published as project sites
+(`/escala-motoristas/`, `/crud-angular-basico/`, `/snakes/`), so:
 
-- No service worker and no PWA manifest.
+- No service worker and no PWA manifest. A worker at the root would take over the other apps.
 - No third-party scripts, fonts or requests. Everything is served from the same origin.
 - Strict Content Security Policy in `src/index.html` (`script-src 'self'`, no inline scripts).
 - Browser storage: a single `localStorage` key, `gr-reduced-motion`, written only when the
   visitor uses the motion toggle.
 - Templates never use `innerHTML`.
+- Routes never use the names of the other apps (`core/config/sibling-sites.constants.ts`).
+  GitHub Pages may serve this site's `404.html` for a missing page of those apps: there the
+  Angular app does not start and a plain "not found" message is shown instead.
 
 ## Publishing
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `master`
-(or manually through "Run workflow"). It runs `npm ci`, lint, tests and the build, then uploads
-`dist/portfolio/browser`.
+The site is published by hand to the root of the user site repository
+(`gabriieelreeis/gabriieelreeis.github.io`, branch `main`):
 
-One-time setup, in this order:
+1. `npm ci`, `npm run lint`, `npm test`, `npm run build`.
+2. Copy the content of `dist/portfolio/browser/` to the root of that repository, replacing the
+   previous build (keep its `README.md`).
+3. Commit and push (a normal commit, never a force push). GitHub Pages updates in a few minutes.
+4. Check the home page, a project page opened by its direct link, an unknown address and
+   `https://gabriieelreeis.github.io/escala-motoristas/`.
 
-1. DNS for `gabrielreis.dev.br`: `A` records for the apex pointing to `185.199.108.153`,
-   `185.199.109.153`, `185.199.110.153` and `185.199.111.153`; `CNAME` for `www` pointing to
-   `gabriieelreeis.github.io`.
-2. Repository **Settings → Pages → Source: GitHub Actions**.
-3. **Settings → Pages → Custom domain:** `gabrielreis.dev.br`, then enable **Enforce HTTPS**
-   once the certificate is issued.
-4. Merge into `master` (or run the workflow manually).
+To undo a release, `git revert` its commit in that repository and push.
 
-The workflow refuses to publish while the custom domain is not set: without it the site would
-be served from `gabriieelreeis.github.io/portfolio`, an origin shared with other apps.
-
-`public/CNAME` keeps the custom domain. After the Angular build, `tools/postbuild.mjs` writes
+After the Angular build, `tools/postbuild.mjs` applies the public address from
+`src/environments/site.json` to `index.html`, `sitemap.xml` and `robots.txt`, then writes
 `404.html` (a copy of `index.html`, so any unknown path still boots the app) and
 `trabalhos/<slug>.html` for every project, so direct links such as `/trabalhos/mei-facil`
 answer 200 with their own title, description and Open Graph tags.
+
+### Moving to a custom domain later
+
+1. Set the new address in `src/environments/site.json`.
+2. DNS: `A` records for the apex pointing to `185.199.108.153`, `185.199.109.153`,
+   `185.199.110.153` and `185.199.111.153`; `CNAME` for `www` pointing to
+   `gabriieelreeis.github.io`.
+3. In this repository: **Settings → Pages → Source: GitHub Actions** and
+   **Custom domain**, then **Enforce HTTPS** once the certificate is issued.
+4. Run `.github/workflows/deploy.yml` by hand ("Run workflow"). It builds, tests and publishes,
+   and refuses to publish while the custom domain is not set: without it the site would be
+   served from `gabriieelreeis.github.io/portfolio`.
