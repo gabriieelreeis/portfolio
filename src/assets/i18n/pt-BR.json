@@ -91,8 +91,7 @@
   "footer": {
     "rights": "Todos os direitos reservados.",
     "localTime": "Hora em Belo Horizonte",
-    "reduceMotion": "Reduzir movimento",
-    "madeWith": "Feito em Angular, sem rastreadores."
+    "reduceMotion": "Reduzir movimento"
   },
   "notFound": {
     "title": "Essa página saiu do ar",
