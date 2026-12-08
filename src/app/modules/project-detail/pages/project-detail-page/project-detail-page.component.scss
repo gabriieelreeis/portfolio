@@ -162,6 +162,46 @@
     }
   }
 
+  &__steps {
+    counter-reset: step;
+
+    li {
+      counter-increment: step;
+      padding-left: 3.5rem;
+
+      &::before {
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        top: 0.9rem;
+        left: 1rem;
+        width: 1.75rem;
+        height: 1.75rem;
+        background: $color-sun;
+        @include mono;
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  &__download-meta {
+    @include mono;
+    margin: 0;
+  }
+
+  &__install-note {
+    max-width: 44rem;
+    font-size: 0.9375rem;
+    font-style: italic;
+  }
+
   &__tech {
     max-width: 44rem;
   }

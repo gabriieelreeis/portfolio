@@ -11,11 +11,21 @@ export interface GalleryItem {
   caption: string;
 }
 
+// A file offered for download on the project page.
+export interface ProjectDownload {
+  // Path under the site root, e.g. downloads/name.zip.
+  path: string;
+  version: string;
+  // Size as shown to the visitor, e.g. "101 kB".
+  size: string;
+}
+
 // Everything about a project that does not change with the language.
 export interface ProjectBase {
   slug: string;
   year?: string;
   repoUrl?: string;
+  download?: ProjectDownload;
   color: PaletteColor;
   device: ProjectDevice;
   featured: boolean;

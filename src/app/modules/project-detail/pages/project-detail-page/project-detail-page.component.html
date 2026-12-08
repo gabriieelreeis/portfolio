@@ -88,6 +88,32 @@
         </a>
       }
     </section>
+
+    @if (project().download; as download) {
+      <section class="detail__block detail__install" aria-labelledby="install-title">
+        <h2 class="detail__heading" id="install-title" grReveal="rise">
+          <span class="pill pill--sun" aria-hidden="true">↓</span> {{ 'project.install.title' | t }}
+        </h2>
+        <p class="detail__text" grReveal="rise" [grRevealDelay]="80">
+          {{ 'project.install.lead' | t }}
+        </p>
+        <div class="detail__download" grReveal="rise" [grRevealDelay]="120">
+          <a class="btn btn--primary btn--large" [href]="download.path" download>
+            {{ 'project.install.button' | t }}
+            <span class="btn__icon" aria-hidden="true">↓</span>
+          </a>
+          <p class="detail__download-meta">
+            {{ 'project.install.meta' | t: { version: download.version, size: download.size } }}
+          </p>
+        </div>
+        <ol class="detail__list detail__list--cards detail__steps">
+          @for (key of installSteps; track key) {
+            <li grReveal="rise" [grRevealDelay]="$index * 60">{{ key | t }}</li>
+          }
+        </ol>
+        <p class="detail__install-note">{{ 'project.install.update' | t }}</p>
+      </section>
+    }
   </div>
 
   <gr-project-gallery [project]="project()" />

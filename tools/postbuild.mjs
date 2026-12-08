@@ -3,7 +3,7 @@
 // 1. 404.html: copy of index.html, so unknown paths still boot the app (which shows its 404).
 // 2. trabalhos/<slug>.html: one entry page per project with its own title, description and
 //    Open Graph tags, so direct links answer 200 and link previews show the right project.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const SITE_NAME = 'Gabriel Reis';
 const SITE_URL_TOKEN = '__SITE_URL__';
@@ -33,6 +33,13 @@ const slugs = [...data.matchAll(/^\s+slug: ['"]([^'"]+)['"],/gm)].map((match) =>
 
 if (slugs.length === 0 || slugs.some((slug) => !copy[slug])) {
   throw new Error(`postbuild: could not match the projects of ${slugs.join(', ')} to their copy`);
+}
+
+// Every file offered for download must have been copied to the build.
+for (const [, file] of data.matchAll(/path: '(downloads\/[^']+)'/g)) {
+  await access(new URL(file, dist)).catch(() => {
+    throw new Error(`postbuild: download missing from the build: ${file}`);
+  });
 }
 
 const projects = slugs.map((slug) => ({

@@ -74,7 +74,19 @@
     "next": "Next screen",
     "highlights": "Technical challenges",
     "code": "View code on GitHub",
-    "quoteTitle": "Need something similar?"
+    "quoteTitle": "Need something similar?",
+    "install": {
+      "title": "Download and install",
+      "lead": "For now the extension is not on the Chrome Web Store: installation is manual, in a few steps. It only accesses youtube.com and keeps everything in your own browser.",
+      "button": "Download the extension (.zip)",
+      "meta": "Version {version} · {size} · Chrome 111 or newer",
+      "step1": "Extract the .zip file into a folder you won't delete.",
+      "step2": "In Chrome, open the address chrome://extensions.",
+      "step3": "Turn on “Developer mode”, in the top right corner.",
+      "step4": "Click “Load unpacked” and choose the extracted folder, the one that contains the manifest.json file.",
+      "step5": "Open YouTube and, from Chrome's puzzle-piece icon, pin YT Essentials to reach its options quickly.",
+      "update": "To update, download the new version and replace the folder; then click the extension's reload icon at chrome://extensions."
+    }
   },
   "process": {
     "eyebrow": "Process",

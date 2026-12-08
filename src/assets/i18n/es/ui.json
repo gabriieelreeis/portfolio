@@ -74,7 +74,19 @@
     "next": "Pantalla siguiente",
     "highlights": "Desafíos técnicos",
     "code": "Ver código en GitHub",
-    "quoteTitle": "¿Necesitas algo parecido?"
+    "quoteTitle": "¿Necesitas algo parecido?",
+    "install": {
+      "title": "Descargar e instalar",
+      "lead": "Por ahora la extensión no está en la Chrome Web Store: la instalación es manual, en pocos pasos. Solo accede a youtube.com y guarda todo en tu propio navegador.",
+      "button": "Descargar la extensión (.zip)",
+      "meta": "Versión {version} · {size} · Chrome 111 o más nuevo",
+      "step1": "Extrae el archivo .zip en una carpeta que no vayas a borrar.",
+      "step2": "En Chrome, abre la dirección chrome://extensions.",
+      "step3": "Activa el “Modo de desarrollador”, en la esquina superior derecha.",
+      "step4": "Haz clic en “Cargar descomprimida” y elige la carpeta extraída, la que contiene el archivo manifest.json.",
+      "step5": "Abre YouTube y, desde el icono de pieza de rompecabezas de Chrome, ancla YT Essentials para llegar rápido a sus opciones.",
+      "update": "Para actualizar, descarga la versión nueva y reemplaza la carpeta; luego haz clic en el icono de recargar de la extensión en chrome://extensions."
+    }
   },
   "process": {
     "eyebrow": "Proceso",

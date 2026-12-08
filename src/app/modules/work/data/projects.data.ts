@@ -67,6 +67,11 @@ export const PROJECT_BASES: readonly ProjectBase[] = [
   },
   {
     slug: 'yt-essentials',
+    download: {
+      path: 'downloads/yt-essentials-0.10.0-chrome.zip',
+      version: '0.10.0',
+      size: '101 kB',
+    },
     color: 'tangerine',
     device: 'browser',
     featured: false,

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { I18nService, SeoService } from '@core';
 import { Project, ProjectsService } from '@modules/work';
+import { INSTALL_STEP_KEYS } from './project-detail-page.constants';
 
 interface MetaEntry {
   label: string;
@@ -22,6 +23,8 @@ export class ProjectDetailPageComponent {
   private readonly projects = inject(ProjectsService);
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(I18nService);
+
+  protected readonly installSteps = INSTALL_STEP_KEYS;
 
   protected readonly project = computed(
     () => this.projects.findBySlug(this.resolved().slug) ?? this.resolved(),
