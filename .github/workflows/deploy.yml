@@ -15,6 +15,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,6 +41,21 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Read Pages settings
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # Without the custom domain the site would be served from <user>.github.io/portfolio,
+      # an origin shared with other apps. Never publish there.
+      - name: Require the custom domain
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
+        run: |
+          if [ "$PAGES_HOST" != "gabrielreis.dev.br" ]; then
+            echo "::error::GitHub Pages is serving from '$PAGES_HOST'. Set the custom domain gabrielreis.dev.br in Settings > Pages before publishing."
+            exit 1
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

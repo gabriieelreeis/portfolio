@@ -125,13 +125,18 @@ The site is static and collects nothing.
 (or manually through "Run workflow"). It runs `npm ci`, lint, tests and the build, then uploads
 `dist/portfolio/browser`.
 
-One-time setup:
+One-time setup, in this order:
 
-1. Repository **Settings → Pages → Source: GitHub Actions**.
-2. DNS for `gabrielreis.dev.br`: `A` records for the apex pointing to `185.199.108.153`,
+1. DNS for `gabrielreis.dev.br`: `A` records for the apex pointing to `185.199.108.153`,
    `185.199.109.153`, `185.199.110.153` and `185.199.111.153`; `CNAME` for `www` pointing to
    `gabriieelreeis.github.io`.
-3. **Settings → Pages → Custom domain:** `gabrielreis.dev.br`, then enable **Enforce HTTPS**.
+2. Repository **Settings → Pages → Source: GitHub Actions**.
+3. **Settings → Pages → Custom domain:** `gabrielreis.dev.br`, then enable **Enforce HTTPS**
+   once the certificate is issued.
+4. Merge into `master` (or run the workflow manually).
+
+The workflow refuses to publish while the custom domain is not set: without it the site would
+be served from `gabriieelreeis.github.io/portfolio`, an origin shared with other apps.
 
 `public/CNAME` keeps the custom domain. After the Angular build, `tools/postbuild.mjs` writes
 `404.html` (a copy of `index.html`, so any unknown path still boots the app) and
