@@ -54,7 +54,7 @@ src/
 │   └── app-routing.module.ts
 ├── assets/
 │   ├── fonts/                Self-hosted fonts (OFL, see fonts/README.md)
-│   ├── i18n/pt-BR.json       Interface texts
+│   ├── i18n/<locale>/        ui.json (interface) and content.json (about, services, process, projects)
 │   └── images/               Project screens and photos (webp + avif)
 ├── environments/             environment.ts (production) and environment.development.ts
 ├── styles/
@@ -81,22 +81,42 @@ tools/postbuild.mjs           Writes 404.html and one entry page per project aft
 - **Path aliases:** `@core`, `@shared`, `@layout/*`, `@modules/*`, `@env/*`, `@assets/*`.
 - **Styles:** design tokens in `src/styles/abstracts`. Component stylesheets start with
   `@use 'abstracts' as *;` and use the mixins (`up()`, `down()`, `hover`, `motion`, `sticker`...).
-- **Texts:** interface strings in `src/assets/i18n/pt-BR.json` (pipe `t`); project and section
-  content in typed data files (`modules/*/data`). Site-wide links and contacts in
-  `core/config/site.config.ts`.
-- Code, file names and commits in English; site content in Brazilian Portuguese.
+- **Texts:** all copy is in `src/assets/i18n/<locale>/` (see Languages below). The data files
+  in `modules/*/data` hold only what does not change with the language (ids, colors, images,
+  years, links). Site-wide links and contacts are in `core/config/site.config.ts`.
+- Code, file names and commits in English; site content in Brazilian Portuguese (default),
+  English and Spanish.
+
+## Languages
+
+Portuguese (`pt-BR`, the default), English (`en`) and Spanish (`es`).
+
+- On load the site picks the first language of the browser list (`navigator.languages`) that it
+  has, and falls back to Portuguese. The PT / EN / ES switcher in the header and in the mobile
+  menu changes it on the fly. The choice is not stored (no cookie, no storage): every visit
+  starts from the browser language.
+- `ui.json` holds the interface strings (pipe `t`, typed keys); `content.json` holds the copy of
+  about, services, process and every project, keyed by service id and project slug.
+- Portuguese is bundled with the app; English and Spanish are separate lazy chunks fetched only
+  when needed. `I18nService` loads the language before the first render.
+- To add a language: create `ui.json` and `content.json` in a new folder, add it to
+  `LOCALE_OPTIONS` (`core/i18n/locale.constants.ts`) and to `DICTIONARY_LOADERS`. A test checks
+  that every language has the same keys, list sizes and placeholders.
+- The static page of each project written by `tools/postbuild.mjs` (title, description and
+  Open Graph for link previews) is in Portuguese.
 
 ## Content
 
-| What                            | Where                                          |
-| ------------------------------- | ---------------------------------------------- |
-| Name, e-mail, WhatsApp, socials | `src/app/core/config/site.config.ts`           |
-| Interface texts                 | `src/assets/i18n/pt-BR.json`                   |
-| Projects (texts, tech, gallery) | `src/app/modules/work/data/projects.data.ts`   |
-| Services and technologies       | `src/app/modules/services/data/`               |
-| About and process               | `src/app/modules/about/data/`, `process/data/` |
-| SEO defaults, JSON-LD, CSP      | `src/index.html`                               |
-| Public address of the site      | `src/environments/site.json`                   |
+| What                            | Where                                        |
+| ------------------------------- | -------------------------------------------- |
+| Name, e-mail, WhatsApp, socials | `src/app/core/config/site.config.ts`         |
+| Interface texts                 | `src/assets/i18n/<locale>/ui.json`           |
+| About, services, process copy   | `src/assets/i18n/<locale>/content.json`      |
+| Project copy (all languages)    | `src/assets/i18n/<locale>/content.json`      |
+| Project ids, years, images      | `src/app/modules/work/data/projects.data.ts` |
+| Colors, icons, technologies     | `src/app/modules/*/data/`                    |
+| SEO defaults, JSON-LD, CSP      | `src/index.html`                             |
+| Public address of the site      | `src/environments/site.json`                 |
 
 To add a project: export the screens as `webp` and `avif` to
 `src/assets/images/projects/<slug>/`, add an entry to `projects.data.ts` and the URL to

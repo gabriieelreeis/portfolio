@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  OnInit,
+  effect,
+  inject,
+} from '@angular/core';
 import { I18nService, SeoService } from '@core';
 
 @Component({
@@ -12,12 +19,17 @@ export class NotFoundPageComponent implements OnInit, OnDestroy {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(I18nService);
 
+  constructor() {
+    effect(() =>
+      this.seo.update({
+        title: this.i18n.translate('seo.notFoundTitle'),
+        description: this.i18n.translate('notFound.lead'),
+        path: '/',
+      }),
+    );
+  }
+
   ngOnInit(): void {
-    this.seo.update({
-      title: this.i18n.translate('seo.notFoundTitle'),
-      description: this.i18n.translate('notFound.lead'),
-      path: '/',
-    });
     this.seo.setNoIndex(true);
   }
 

@@ -1,5 +1,4 @@
-import { ResponsiveImage } from '@shared';
-import { GalleryItem } from '../models/project.types';
+import { GalleryShot } from '../models/project.types';
 
 const BASE = 'assets/images/projects';
 
@@ -9,20 +8,13 @@ export function phoneShot(
   slug: string,
   file: string,
   height: number,
-  caption: string,
   widths: readonly number[] = PHONE_WIDTHS,
-): GalleryItem {
-  return shot(slug, file, widths[widths.length - 1], height, widths, caption);
+): GalleryShot {
+  return shot(slug, file, widths[widths.length - 1], height, widths);
 }
 
-export function wideShot(
-  slug: string,
-  file: string,
-  width: number,
-  height: number,
-  caption: string,
-): GalleryItem {
-  return shot(slug, file, width, height, [800, width], caption);
+export function wideShot(slug: string, file: string, width: number, height: number): GalleryShot {
+  return shot(slug, file, width, height, [800, width]);
 }
 
 function shot(
@@ -31,15 +23,6 @@ function shot(
   width: number,
   height: number,
   widths: readonly number[],
-  caption: string,
-): GalleryItem {
-  const image: ResponsiveImage = {
-    path: `${BASE}/${slug}/${file}`,
-    widths,
-    width,
-    height,
-    alt: caption,
-  };
-
-  return { image, caption };
+): GalleryShot {
+  return { path: `${BASE}/${slug}/${file}`, widths, width, height };
 }

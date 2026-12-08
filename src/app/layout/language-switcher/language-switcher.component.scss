@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+:host {
+  display: inline-flex;
+}
+
+.lang {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border-radius: $radius-pill;
+  background: $color-paper;
+  @include hard-border;
+  border-width: 2px;
+
+  &__option {
+    @include mono;
+    min-width: 2.5rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: $radius-pill;
+    transition:
+      background-color $duration-fast linear,
+      color $duration-fast linear;
+
+    @include hover {
+      background: $color-sun;
+    }
+
+    &.is-active {
+      background: $color-ink;
+      color: $color-paper;
+    }
+  }
+}

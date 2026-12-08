@@ -6,7 +6,6 @@ export const SITE_CONFIG_VALUE: SiteConfig = {
   shortName: 'GABRIEL.REIS',
   role: 'Desenvolvedor full stack mobile e web',
   url: environment.siteUrl,
-  locale: 'pt-BR',
   location: {
     city: 'Belo Horizonte',
     region: 'MG',
@@ -17,7 +16,6 @@ export const SITE_CONFIG_VALUE: SiteConfig = {
   whatsapp: {
     number: '5531935026130',
     display: '+55 31 93502-6130',
-    message: 'Olá, Gabriel! Vi o seu portfólio e quero pedir um orçamento.',
   },
   social: [
     {

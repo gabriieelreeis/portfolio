@@ -19,7 +19,7 @@
     </div>
 
     <ol class="process__steps">
-      @for (step of steps; track step.title) {
+      @for (step of steps(); track $index) {
         <li class="process__step" [class]="'bg-' + step.color" [style.--i]="$index">
           <span class="process__number" aria-hidden="true">0{{ $index + 1 }}</span>
           <h3 class="process__title">{{ step.title }}</h3>

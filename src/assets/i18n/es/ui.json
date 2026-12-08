@@ -1,0 +1,110 @@
+{
+  "a11y": {
+    "skipToContent": "Saltar al contenido",
+    "mainNav": "Navegación principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "home": "Gabriel Reis, volver al inicio",
+    "externalLink": "se abre en una pestaña nueva",
+    "techList": "Tecnologías",
+    "gallery": "Galería de pantallas del proyecto",
+    "socialNav": "Redes sociales",
+    "language": "Idioma"
+  },
+  "nav": {
+    "about": "Sobre mí",
+    "services": "Servicios",
+    "work": "Trabajos",
+    "process": "Proceso",
+    "contact": "Contacto"
+  },
+  "common": {
+    "available": "Disponible para proyectos",
+    "requestQuote": "Pedir presupuesto",
+    "seeWork": "Ver trabajos",
+    "backToWork": "Todos los trabajos",
+    "nextProject": "Siguiente proyecto",
+    "backToTop": "Volver arriba",
+    "drag": "arrastra",
+    "view": "ver",
+    "loading": "Cargando"
+  },
+  "hero": {
+    "role": "desarrollador full stack móvil y web",
+    "tagFullStack": "Dev full stack",
+    "tagMobile": "Móvil",
+    "tagWeb": "Web",
+    "lead": "Creo apps, sitios web y tiendas en línea desde cero hasta la publicación. Especialista en Flutter, con React, React Native, Angular, Vue, Node.js y PHP en la mochila.",
+    "badge": "Flutter de punta a punta",
+    "photoAlt": "Gabriel Reis con gorra, sentado a la mesa y usando el celular"
+  },
+  "about": {
+    "eyebrow": "Sobre mí",
+    "title": "Curioso desde el primer ordenador",
+    "statement": "Soy Gabriel, desarrollador full stack de Belo Horizonte. Convierto ideas en apps, sitios y tiendas que funcionan de verdad.",
+    "photoAlt": "Gabriel Reis sentado en el sofá, con la mano en el mentón",
+    "factsTitle": "Datos rápidos"
+  },
+  "services": {
+    "eyebrow": "Servicios",
+    "title": "Lo que hago por ti",
+    "lead": "Del primer boceto a la publicación, me ocupo de la app, del sitio y de todo lo que funciona por detrás.",
+    "techTitle": "Tecnologías del día a día"
+  },
+  "work": {
+    "eyebrow": "Trabajos",
+    "title": "Proyectos que salieron del papel",
+    "lead": "Apps de campo que funcionan sin internet, streaming para TV, emisión de facturas desde el celular y más.",
+    "countLabel": "proyectos",
+    "ctaTitle": "El próximo puede ser el tuyo",
+    "ctaLead": "Cuéntame tu idea y te respondo con un camino sencillo."
+  },
+  "project": {
+    "problem": "El problema",
+    "solution": "La solución",
+    "features": "Qué hace el proyecto",
+    "technologies": "Tecnologías",
+    "status": "Estado",
+    "role": "Mi papel",
+    "platforms": "Plataformas",
+    "year": "Año",
+    "gallery": "Galería",
+    "galleryHint": "Arrastra o usa las flechas para ver todas las pantallas",
+    "previous": "Pantalla anterior",
+    "next": "Pantalla siguiente",
+    "highlights": "Desafíos técnicos",
+    "code": "Ver código en GitHub",
+    "quoteTitle": "¿Necesitas algo parecido?"
+  },
+  "process": {
+    "eyebrow": "Proceso",
+    "title": "Cómo trabajo",
+    "lead": "Sin misterio: sabes qué vas a recibir, cuándo y cómo seguirlo."
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "¿Sacamos tu proyecto del papel?",
+    "lead": "Cuéntame tu idea. Te respondo con un camino sencillo, un alcance claro y un plazo.",
+    "whatsapp": "Escribir por WhatsApp",
+    "email": "Enviar correo",
+    "marquee": "Hablemos",
+    "whatsappMessage": "¡Hola, Gabriel! Vi tu portafolio y quiero pedir un presupuesto.",
+    "emailSubject": "Presupuesto de proyecto"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "localTime": "Hora en Belo Horizonte",
+    "reduceMotion": "Reducir movimiento"
+  },
+  "notFound": {
+    "title": "Esta página salió del aire",
+    "lead": "La dirección no existe o cambió de lugar.",
+    "cta": "Volver al inicio"
+  },
+  "seo": {
+    "homeTitle": "Gabriel Reis | Desarrollador full stack móvil y web",
+    "homeDescription": "Portafolio de Gabriel Reis, desarrollador full stack especialista en Flutter. Apps móviles, sitios web, e-commerce y sistemas web, desde cero hasta la publicación.",
+    "projectTitle": "{name} | Gabriel Reis",
+    "notFoundTitle": "Página no encontrada | Gabriel Reis"
+  }
+}

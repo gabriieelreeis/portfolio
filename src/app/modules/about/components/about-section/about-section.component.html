@@ -12,14 +12,14 @@
       <p class="about__statement" [grSplitText]="'about.statement' | t"></p>
 
       <div class="about__paragraphs">
-        @for (paragraph of paragraphs; track $index) {
+        @for (paragraph of paragraphs(); track $index) {
           <p grReveal="rise" [grRevealDelay]="$index * 90">{{ paragraph }}</p>
         }
       </div>
 
       <h3 class="visually-hidden">{{ 'about.factsTitle' | t }}</h3>
       <ul class="about__facts">
-        @for (fact of facts; track fact.label) {
+        @for (fact of facts(); track $index) {
           <li
             class="about__fact"
             [class]="'bg-' + fact.color"
@@ -41,7 +41,7 @@
         <div class="about__snapshot-image">
           <gr-picture [image]="snapshot()" sizes="10rem" />
         </div>
-        <figcaption>BH, Brasil</figcaption>
+        <figcaption>{{ snapshotCaption() }}</figcaption>
       </figure>
       <gr-sticker
         class="about__flower"

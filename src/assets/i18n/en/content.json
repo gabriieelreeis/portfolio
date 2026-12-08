@@ -1,0 +1,390 @@
+{
+  "about": {
+    "paragraphs": [
+      "I'm fascinated by everything about the internet, an interest that began when I got my first computer. Since I was a kid, my drive has been to learn how programs work and how websites are made.",
+      "On my 12th birthday, I asked my mother for a Web Master course as a present. Since then, I have never stopped studying.",
+      "Today I work end to end, with a focus on mobile: I build Flutter apps for Android and iOS, websites and web systems, from the first sketch to launch on Google Play, the App Store or the web."
+    ],
+    "facts": [
+      "Coding since age 12",
+      "Apps published on Google Play and the App Store",
+      "Flutter specialist",
+      "Belo Horizonte, Brazil"
+    ],
+    "snapshotCaption": "BH, Brazil"
+  },
+  "services": {
+    "apps": {
+      "title": "Mobile apps",
+      "description": "Android and iOS apps from a single codebase, from prototype to store release.",
+      "items": [
+        "Offline operation with sync",
+        "Camera, GPS, notifications and payments",
+        "Release on Google Play and the App Store"
+      ]
+    },
+    "sites": {
+      "title": "Websites and landing pages",
+      "description": "Fast, responsive company sites and sales pages, ready to receive leads.",
+      "items": [
+        "Layout that adapts from phone to monitor",
+        "Fast loading and accessible code",
+        "Built-in contact forms and buttons"
+      ]
+    },
+    "ecommerce": {
+      "title": "E-commerce",
+      "description": "Online stores from scratch or on the platform you already use, with everything selling needs.",
+      "items": [
+        "Catalog, cart and checkout",
+        "Integrated payment and shipping",
+        "Dashboard to manage orders and products"
+      ]
+    },
+    "systems": {
+      "title": "Web systems and dashboards",
+      "description": "Admin dashboards, custom systems and APIs that connect your app to what the company already uses.",
+      "items": [
+        "Dashboards with reports and permissions",
+        "REST APIs and ERP integrations",
+        "Database, tests and a Docker environment"
+      ]
+    }
+  },
+  "process": {
+    "steps": [
+      {
+        "title": "I understand your goal",
+        "description": "I start with a conversation: what you need to solve, for whom and by when. No jargon."
+      },
+      {
+        "title": "I propose the simplest path",
+        "description": "I suggest the most direct solution for your case and explain why it makes sense."
+      },
+      {
+        "title": "We agree on scope and deadline",
+        "description": "You know from the start what will be delivered and how long it takes, with no surprises along the way."
+      },
+      {
+        "title": "I build in the open",
+        "description": "I share test versions throughout development, so you can follow along and adjust early."
+      },
+      {
+        "title": "I publish and stay close",
+        "description": "I publish on Google Play, the App Store or the web, hand over the access and stay around after delivery."
+      }
+    ]
+  },
+  "projects": {
+    "diario-de-obra": {
+      "name": "Diário de Obra",
+      "category": "Field app",
+      "tagline": "The paper construction diary became an app that works without internet.",
+      "summary": "A phone app that replaces the paper Daily Construction Report (RDO). The crew records what happened that day on site, collects signatures on the screen and generates the report as a PDF.",
+      "problem": "On construction sites the diary is still kept on paper: progress by stage, crew, machines, materials, absences, weather and photos written by hand and typed into the company system later. And the site almost never has good internet.",
+      "solution": "A Flutter app for Android and iOS that works 100% offline. Data stays on the device and syncs by itself to the Sankhya ERP when the connection returns. The foreman logs the day, collects the signatures of the technical lead, the inspector and the client on the screen and shares the report as a PDF.",
+      "features": [
+        "List of sites and diaries per project, with indicators for reports, man-hours and working days.",
+        "Report creation in Simplified and Detailed modes, with the option to copy the previous day's structure.",
+        "Logging of stages and progress, labor, absences, machines, supplies, weather and notes.",
+        "Site photos from the camera or gallery, with captions.",
+        "On-screen digital signature of the technical lead, the inspector and the client.",
+        "PDF report with preview and sharing.",
+        "Address lookup by postal code that cross-checks ViaCEP with the ERP records."
+      ],
+      "highlights": [
+        "Offline sync with temporary keys: a record is born on the device with a provisional ID and, on upload, adopts the official ERP number, rewriting its child items.",
+        "Conflict handling between local edits and server changes, clock differences and deletions made in the ERP.",
+        "Upload failures isolated per record, without blocking the rest, with the reason translated for the user.",
+        "PDF with special characters and embedded signatures."
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "flutter_bloc (Cubit)",
+        "SQLite",
+        "REST API (Dio)",
+        "Sankhya ERP",
+        "Firebase",
+        "OneSignal",
+        "PDF generation",
+        "Codemagic (CI/CD)"
+      ],
+      "role": "End-to-end app development: architecture, screens, local database, ERP sync, PDF generation, automated tests and the CI/CD pipeline.",
+      "platforms": "Android and iOS",
+      "status": "In client acceptance testing. Every build goes automatically to Google Play internal testing and TestFlight.",
+      "note": "Screens from the demo mode, with fictional data.",
+      "gallery": [
+        "Site home screen, with the project and a diary waiting to sync",
+        "Choice of logging mode: Simplified or Detailed",
+        "Report in Detailed mode, with the entry sections",
+        "Filled-in absence form",
+        "On-screen signature of the technical lead, the inspector and the client",
+        "Preview of the Daily Construction Report as a PDF"
+      ]
+    },
+    "beneficiamento": {
+      "name": "Beneficiamento",
+      "category": "Factory-floor app",
+      "tagline": "Yield and loss of every batch calculated on the spot, on the factory floor.",
+      "summary": "An app to record agro-industrial processing: turning raw material into finished product, such as sorting and packing fresh produce or deboning meat.",
+      "problem": "The operator has to log what came in, what went out, the labor and the supplies of each batch, often without internet. And the company needs those numbers in the ERP to know the real yield of production.",
+      "solution": "A Flutter app designed to work offline first. The operator logs raw material and finished product on the phone, the app calculates the batch yield and loss on the spot and syncs everything with the Sankhya ERP when there is a connection.",
+      "features": [
+        "List of processing runs with search and filters by company and date.",
+        "Batch sheet with industrial yield, estimated loss and process data.",
+        "Entry of raw material and finished product, with product, location, batch, weight and boxes.",
+        "Logging of labor and supplies.",
+        "ERP sync, with a progress screen and a notice of what is still waiting to be sent.",
+        "Choice of company or work unit at login.",
+        "Light and dark themes."
+      ],
+      "highlights": [
+        "Two-way sync with the ERP: incremental loading by update date, pagination and tracking of what is still to be sent.",
+        "On-device database migration without losing offline operation.",
+        "Yield and loss calculation per batch from the entries.",
+        "Resilient screens: a failure in one section does not bring down the whole screen."
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "flutter_bloc (Cubit)",
+        "SQLite",
+        "REST API (Dio)",
+        "JWT",
+        "Sankhya ERP",
+        "go_router",
+        "Design system"
+      ],
+      "role": "Architecture, screens, local database, ERP sync, design system and tests.",
+      "platforms": "Android and iOS",
+      "status": "In development, tested on Android.",
+      "note": "Screens from a test database, with generic data.",
+      "gallery": [
+        "List of processing runs with search, filters, input and yield",
+        "Raw material entries of the batch",
+        "Finished product entries of the batch",
+        "ERP sync screen with progress per table",
+        "List of processing runs in the dark theme"
+      ]
+    },
+    "mei-facil": {
+      "name": "MEI Fácil",
+      "category": "App and custom back end",
+      "tagline": "Service invoices and the MEI tax slip from your phone, without government portals.",
+      "summary": "An app that simplifies life for individual micro-entrepreneurs (MEI): it issues the service invoice (NFS-e), shows whether the MEI is in good standing and helps pay the monthly tax slip (DAS).",
+      "problem": "An MEI who sells services has to issue invoices often, keep track of their own status and pay the DAS every month. The official portals are confusing for anyone without an accountant.",
+      "solution": "The app walks the user through step by step, while a custom back end does the assisted automation of the national NFS-e issuer. Nothing is issued without the user's final confirmation, and the government captcha is always solved by the user.",
+      "features": [
+        "NFS-e issuing guided in five steps: access, client, service, amounts and review.",
+        "Invoice issued instantly, with number, access key and a PDF to open or share.",
+        "MEI status on the dashboard, looked up in the Federal Revenue open data.",
+        "Lookup of open DAS slips and PDF generation of the slip.",
+        "Client registry with CNPJ search, which fills in name, address and phone.",
+        "Login with a secure session and automatic renewal."
+      ],
+      "highlights": [
+        "Automation of a government portal with the user in the loop: the robot fills in, pauses to ask for what only the user knows and resumes in the same session.",
+        "Issuing is never duplicated: if the connection drops, the app confirms the result by querying instead of resending.",
+        "Privacy: no CPF, CNPJ, password or invoice key appears in logs, error messages or file names."
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "flutter_bloc (Cubit)",
+        "get_it",
+        "Socket.IO",
+        "Node.js",
+        "NestJS",
+        "Prisma",
+        "MySQL",
+        "Puppeteer",
+        "JWT"
+      ],
+      "role": "Product design and end-to-end development: Flutter app, back end with the NFS-e portal automation, database, integration with public Federal Revenue data and tests.",
+      "platforms": "Android and web",
+      "status": "Not launched yet. The full flow works on Android, validated with test issuances on the official portal; the web version is being adapted.",
+      "note": "Screens from a demo version, with fictional data.",
+      "gallery": [
+        "Dashboard with the MEI status, this month's DAS and the shortcuts",
+        "List of registered clients",
+        "Client registration filled in from the CNPJ search",
+        "Invoice review before issuing, step 5 of 5",
+        "Issued invoice, with number, access key and PDF buttons",
+        "App sign-in screen"
+      ]
+    },
+    "streaming-tv": {
+      "name": "TV Streaming",
+      "category": "Streaming platform",
+      "tagline": "One app for Smart TV, browser and phone, with its own API.",
+      "summary": "A movie and series streaming platform built from scratch, with a Flutter front end for Android TV, web and phone and a REST API in PHP.",
+      "problem": "The client wanted to offer a video catalog in an experience like the big streaming services, working on the Smart TV with a remote control, in the browser and on the phone, without maintaining three separate apps.",
+      "solution": "A Flutter app with a single codebase for Android TV, Android and web, and a lean PHP API that organizes the catalog, builds the home screen and records what the audience watches.",
+      "features": [
+        "Home screen with a featured title and rows by category with horizontal scrolling.",
+        "\"Trending\" row sorted by number of views.",
+        "Title page with background cover, synopsis, watch and add to list.",
+        "Player with MP4 and adaptive streaming (HLS), full screen and speed control.",
+        "Remote-control navigation: focus moves between the cards and OK opens the title.",
+        "My list saved on the device.",
+        "Series organized in seasons and episodes."
+      ],
+      "highlights": [
+        "The API builds the home screen in a single call, rotating the category rows on each visit.",
+        "Bulk catalog import from a JSON file, without duplicating what already exists.",
+        "The whole environment in Docker Compose: it starts with one command."
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "go_router",
+        "Android TV",
+        "HLS",
+        "PHP 8",
+        "Slim Framework",
+        "MySQL",
+        "Docker"
+      ],
+      "role": "End-to-end development: Flutter interface and app, remote-control navigation, player, PHP API with a database, catalog import and Docker environment.",
+      "platforms": "Android TV, web and Android",
+      "note": "Images with a demo catalog: open movies from the Blender Foundation (Creative Commons Attribution license) and illustrative artwork.",
+      "gallery": [
+        "Home screen on the TV, with the featured title and the Trending row",
+        "Rows by category with horizontal scrolling",
+        "Remote-control navigation, with the focused card highlighted",
+        "Title page with full-screen cover and synopsis",
+        "Full-screen video player",
+        "Another title page, with the artwork and colors of the content"
+      ]
+    },
+    "yt-essentials": {
+      "name": "YT Essentials",
+      "category": "Chrome extension",
+      "tagline": "Five features YouTube was missing, in a lightweight extension.",
+      "summary": "A Chrome extension that saves what you have already watched, sets the resolution, turns on captions, reduces the delay of live streams and skips videos you have already seen.",
+      "problem": "People who watch a lot of YouTube repeat the same adjustments on every video: choosing the resolution, turning on captions, remembering what they have seen. And on live streams the delay from real time keeps growing.",
+      "solution": "A Manifest V3 extension that takes care of this by itself. Everything is stored in the browser itself, with no server and no account, and changes apply instantly, without reloading the page.",
+      "features": [
+        "Local history of watched videos, with search, export and import of the YouTube history.",
+        "Chosen resolution applied to every video, with a fallback when it does not exist.",
+        "Captions turned on automatically in the chosen language.",
+        "Live-stream delay reduction, with an adjustable safety buffer from 1 to 10 seconds.",
+        "Button to skip videos already watched, with an option to skip automatically."
+      ],
+      "technologies": [
+        "TypeScript",
+        "React",
+        "WXT",
+        "Vite",
+        "Chrome Extensions (Manifest V3)",
+        "chrome.storage"
+      ],
+      "role": "Complete development of the extension: scripts that act on the player, popup and options page.",
+      "platforms": "Google Chrome",
+      "gallery": [
+        "Extension popup next to the history of watched videos",
+        "Popup and history page, with search and export",
+        "Options page with the five features"
+      ]
+    },
+    "simulador-de-emprestimo": {
+      "name": "Loan Simulator",
+      "category": "Flutter app and API",
+      "tagline": "Compares personal loan options in a few taps.",
+      "summary": "A Flutter app that simulates a personal loan and shows each institution's options side by side.",
+      "problem": "Comparing personal loans is a chore: every institution has its own rate, its own agreement and its own number of installments.",
+      "solution": "The app introduces the service in two screens, takes the desired amount, the institutions, the agreement and the installments, and returns the available options with the installment value and the interest rate of each. The data comes from a Laravel API.",
+      "features": [
+        "Opening introduction with illustrations and animations.",
+        "Form with a currency mask.",
+        "Multiple selection of institutions and agreements loaded from the API.",
+        "Result grouped by institution, with installments and monthly interest."
+      ],
+      "technologies": ["Flutter", "Dart", "GetX", "Lottie", "REST API", "PHP", "Laravel"],
+      "role": "Development of the Flutter app and the Laravel API.",
+      "platforms": "Android and iOS",
+      "gallery": [
+        "Simulator introduction screen",
+        "Form with amount, institution, agreement and installments",
+        "Selection of institutions",
+        "Result with the loan options and the monthly interest"
+      ]
+    },
+    "hora-do-lixo": {
+      "name": "Hora do Lixo",
+      "category": "App with real-time GPS",
+      "tagline": "Tells you when the garbage truck is getting close to home.",
+      "summary": "My first real Flutter project: an app that tells residents when the garbage truck is arriving, on each neighborhood's collection days.",
+      "problem": "Residents never know the exact time the truck comes by: they either leave the trash on the sidewalk too early or miss the collection.",
+      "solution": "The trucks' GPS sends the position to a Node.js service, which saves it to the database, fires push notifications and updates in real time, over WebSocket, the map with the truck's route to the house.",
+      "features": [
+        "Map with the truck's route in real time.",
+        "Notification when the truck gets close.",
+        "Collection days configurable by day of the week.",
+        "Resident sign-up, login and addresses."
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Node.js",
+        "WebSocket",
+        "Google Maps",
+        "Push notifications"
+      ],
+      "role": "Development of the Flutter app and the Node.js service.",
+      "platforms": "Android and iOS",
+      "gallery": [
+        "Map with the garbage truck's route",
+        "Login screen",
+        "Notification settings by day of the week"
+      ]
+    },
+    "app-beba": {
+      "name": "App Beba!",
+      "category": "Event sales",
+      "tagline": "Sales and stock inside events, with payment through the app itself.",
+      "summary": "An app to manage sales inside events: the audience pays through the app and each vendor controls their own stock.",
+      "problem": "Inside an event, the audience needs to pay quickly and each vendor needs to know what is still in stock.",
+      "solution": "An Ionic app where the audience tops up a wallet, pays for purchases on the phone and follows the statement, while each vendor manages their own sales and stock.",
+      "features": [
+        "Wallet with balance, Pix deposit and transfer.",
+        "Statement with deposits and refunds.",
+        "Event page and list of upcoming events.",
+        "Notifications and user profile."
+      ],
+      "technologies": ["Ionic", "JavaScript", "TypeScript"],
+      "role": "App development.",
+      "platforms": "Android and iOS",
+      "gallery": [
+        "Home screen with the event and upcoming events",
+        "Wallet with balance, deposit, transfer and statement"
+      ]
+    },
+    "star-wars": {
+      "name": "Star Wars App",
+      "category": "Personal project",
+      "tagline": "Characters and films from the saga, with favorites that work offline.",
+      "summary": "A Flutter app that consumes the public Star Wars API and lists characters and films, with favorites saved on the device and a profile with a customizable avatar.",
+      "problem": "Going through the full cycle of an app that consumes remote data: fetching from a REST API, organizing the application state and storing data on the device.",
+      "solution": "I used SWAPI, the public API with the film data. State lives in MobX stores, screens redraw themselves when it changes and favorites are written to SQLite.",
+      "features": [
+        "List of characters with on-demand pagination.",
+        "List of all the films in the saga.",
+        "Favorites saved on the device, in their own tab.",
+        "Profile with a user-built avatar, shown at the top of every screen."
+      ],
+      "technologies": ["Flutter", "Dart", "MobX", "get_it", "SQLite", "REST API"],
+      "role": "Personal project, built end to end.",
+      "platforms": "Android and iOS",
+      "gallery": [
+        "List of characters from the API, with favorites marked",
+        "List of the saga's films",
+        "Tab with favorites saved on the device",
+        "User profile with a customizable avatar",
+        "Avatar builder, with the chosen piece highlighted"
+      ]
+    }
+  }
+}

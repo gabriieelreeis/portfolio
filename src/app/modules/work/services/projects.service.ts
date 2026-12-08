@@ -1,20 +1,30 @@
-import { Injectable, signal } from '@angular/core';
-import { PROJECTS } from '../data/projects.data';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { I18nService } from '@core';
+import { PROJECT_BASES } from '../data/projects.data';
+import { localizeProject } from '../data/localize-project';
 import { Project } from '../models/project.types';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
-  readonly projects: readonly Project[] = PROJECTS;
+  private readonly i18n = inject(I18nService);
 
   // Slug whose cover takes part in the shared-element page transition.
   readonly activeSlug = signal<string | null>(null);
 
+  readonly projects = computed<readonly Project[]>(() => {
+    const texts = this.i18n.content().projects;
+
+    return PROJECT_BASES.map((base) => localizeProject(base, texts[base.slug]));
+  });
+
   findBySlug(slug: string): Project | undefined {
-    return this.projects.find((project) => project.slug === slug);
+    return this.projects().find((project) => project.slug === slug);
   }
 
   nextAfter(slug: string): Project {
-    const index = this.projects.findIndex((project) => project.slug === slug);
-    return this.projects[(index + 1) % this.projects.length];
+    const projects = this.projects();
+    const index = projects.findIndex((project) => project.slug === slug);
+
+    return projects[(index + 1) % projects.length];
   }
 }

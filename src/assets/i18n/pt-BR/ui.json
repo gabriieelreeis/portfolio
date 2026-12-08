@@ -8,7 +8,8 @@
     "externalLink": "abre em nova aba",
     "techList": "Tecnologias",
     "gallery": "Galeria de telas do projeto",
-    "socialNav": "Redes sociais"
+    "socialNav": "Redes sociais",
+    "language": "Idioma"
   },
   "nav": {
     "about": "Sobre",
@@ -86,7 +87,9 @@
     "lead": "Conte a sua ideia. Respondo com um caminho simples, um escopo claro e um prazo.",
     "whatsapp": "Chamar no WhatsApp",
     "email": "Enviar e-mail",
-    "marquee": "Bora conversar"
+    "marquee": "Bora conversar",
+    "whatsappMessage": "Olá, Gabriel! Vi o seu portfólio e quero pedir um orçamento.",
+    "emailSubject": "Orçamento de projeto"
   },
   "footer": {
     "rights": "Todos os direitos reservados.",

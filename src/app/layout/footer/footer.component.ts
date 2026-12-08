@@ -3,10 +3,11 @@ import {
   Component,
   OnDestroy,
   OnInit,
+  computed,
   inject,
   signal,
 } from '@angular/core';
-import { MotionService, SITE_CONFIG, ScrollService } from '@core';
+import { I18nService, MotionService, SITE_CONFIG, ScrollService } from '@core';
 
 @Component({
   selector: 'gr-footer',
@@ -19,19 +20,24 @@ export class FooterComponent implements OnInit, OnDestroy {
   protected readonly config = inject(SITE_CONFIG);
   protected readonly motion = inject(MotionService);
   protected readonly year = new Date().getFullYear();
-  protected readonly localTime = signal('');
 
   private readonly scroll = inject(ScrollService);
-  private readonly formatter = new Intl.DateTimeFormat(this.config.locale, {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: this.config.location.timeZone,
-  });
+  private readonly i18n = inject(I18nService);
+  private readonly now = signal(new Date());
+  private readonly formatter = computed(
+    () =>
+      new Intl.DateTimeFormat(this.i18n.locale(), {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: this.config.location.timeZone,
+      }),
+  );
+
+  protected readonly localTime = computed(() => this.formatter().format(this.now()));
   private timer: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
-    this.updateTime();
-    this.timer = setInterval(() => this.updateTime(), 20_000);
+    this.timer = setInterval(() => this.now.set(new Date()), 20_000);
   }
 
   ngOnDestroy(): void {
@@ -42,9 +48,5 @@ export class FooterComponent implements OnInit, OnDestroy {
 
   protected backToTop(): void {
     this.scroll.scrollTo(0);
-  }
-
-  private updateTime(): void {
-    this.localTime.set(this.formatter.format(new Date()));
   }
 }

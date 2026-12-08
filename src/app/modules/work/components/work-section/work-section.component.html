@@ -10,13 +10,13 @@
         tone="pink"
       />
       <p class="work__count" grReveal="pop">
-        <span>{{ projects.length }}</span>
+        <span>{{ projects().length }}</span>
         {{ 'work.countLabel' | t }}
       </p>
     </div>
 
     <ul class="work__grid">
-      @for (project of projects; track project.slug) {
+      @for (project of projects(); track project.slug) {
         <li class="work__item" [class.work__item--featured]="project.featured">
           <gr-project-card [project]="project" [index]="$index" />
         </li>

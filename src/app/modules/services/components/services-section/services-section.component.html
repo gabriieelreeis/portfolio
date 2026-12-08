@@ -10,7 +10,7 @@
     />
 
     <ul class="services__grid">
-      @for (service of services; track service.id) {
+      @for (service of services(); track service.id) {
         <li grReveal="rise" [grRevealDelay]="$index * 100">
           <gr-service-card [service]="service" [index]="$index" />
         </li>

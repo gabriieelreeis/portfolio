@@ -19,21 +19,27 @@ const withSiteUrl = (text) => text.replaceAll(SITE_URL_TOKEN, SITE_URL);
 
 const index = withSiteUrl(await readFile(new URL('index.html', dist), 'utf8'));
 const data = await readFile(new URL('src/app/modules/work/data/projects.data.ts', root), 'utf8');
+// The static project pages are in Portuguese, the default language of the site.
+const copy = JSON.parse(
+  await readFile(new URL('src/assets/i18n/pt-BR/content.json', root), 'utf8'),
+).projects;
 const sitemap = withSiteUrl(await readFile(new URL('public/sitemap.xml', root), 'utf8'));
 const robots = withSiteUrl(await readFile(new URL('public/robots.txt', root), 'utf8'));
 
 const escapeHtml = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
-const projects = [
-  ...data.matchAll(/slug: '([^']+)',\s+name: (['"])(.+?)\2,[\s\S]*?summary:\s+(['"])(.+?)\4,\n/g),
-].map((match) => ({ slug: match[1], name: match[3], summary: match[5] }));
+const slugs = [...data.matchAll(/^\s+slug: ['"]([^'"]+)['"],/gm)].map((match) => match[1]);
 
-const slugCount = [...data.matchAll(/^\s+slug: '/gm)].length;
-
-if (projects.length === 0 || projects.length !== slugCount) {
-  throw new Error(`postbuild: read ${projects.length} of ${slugCount} projects from the data file`);
+if (slugs.length === 0 || slugs.some((slug) => !copy[slug])) {
+  throw new Error(`postbuild: could not match the projects of ${slugs.join(', ')} to their copy`);
 }
+
+const projects = slugs.map((slug) => ({
+  slug,
+  name: copy[slug].name,
+  summary: copy[slug].summary,
+}));
 
 function replaceOnce(html, pattern, replacement) {
   if (!pattern.test(html)) {

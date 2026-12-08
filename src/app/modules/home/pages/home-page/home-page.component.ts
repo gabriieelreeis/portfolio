@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnDestroy,
-  OnInit,
   afterNextRender,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -18,7 +18,7 @@ import { HOME_SECTION_COUNT, HOME_SECTION_STEP_MS } from './home-page.constants'
   styleUrl: './home-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePageComponent implements OnInit, OnDestroy {
+export class HomePageComponent implements OnDestroy {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(I18nService);
   private readonly intro = inject(IntroService);
@@ -30,14 +30,14 @@ export class HomePageComponent implements OnInit, OnDestroy {
 
   constructor() {
     afterNextRender(() => this.renderNextSection());
-  }
 
-  ngOnInit(): void {
-    this.seo.update({
-      title: this.i18n.translate('seo.homeTitle'),
-      description: this.i18n.translate('seo.homeDescription'),
-      path: '/',
-    });
+    effect(() =>
+      this.seo.update({
+        title: this.i18n.translate('seo.homeTitle'),
+        description: this.i18n.translate('seo.homeDescription'),
+        path: '/',
+      }),
+    );
   }
 
   ngOnDestroy(): void {

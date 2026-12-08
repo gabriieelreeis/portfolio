@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { PROCESS_STEPS } from '../../data/process.data';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { I18nService } from '@core';
+import { PROCESS_STEP_COLORS } from '../../data/process.data';
+import { ProcessStep } from '../../models/process.types';
 
 @Component({
   selector: 'gr-process-section',
@@ -9,5 +11,11 @@ import { PROCESS_STEPS } from '../../data/process.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProcessSectionComponent {
-  protected readonly steps = PROCESS_STEPS;
+  private readonly i18n = inject(I18nService);
+
+  protected readonly steps = computed<readonly ProcessStep[]>(() =>
+    this.i18n
+      .content()
+      .process.steps.map((step, index) => ({ ...step, color: PROCESS_STEP_COLORS[index] })),
+  );
 }

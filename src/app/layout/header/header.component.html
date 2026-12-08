@@ -18,6 +18,8 @@
     {{ 'common.available' | t }}
   </p>
 
+  <gr-language-switcher class="lang-slot" />
+
   <button
     type="button"
     class="toggle"
@@ -43,8 +45,11 @@
       }
     </ul>
   </nav>
-  <p class="status status--panel pill pill--mint">
-    <span class="status__dot" aria-hidden="true"></span>
-    {{ 'common.available' | t }}
-  </p>
+  <div class="panel__footer">
+    <p class="status status--panel pill pill--mint">
+      <span class="status__dot" aria-hidden="true"></span>
+      {{ 'common.available' | t }}
+    </p>
+    <gr-language-switcher class="lang-slot lang-slot--panel" />
+  </div>
 </div>

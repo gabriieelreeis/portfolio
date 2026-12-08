@@ -14,7 +14,6 @@ export interface SiteConfig {
   shortName: string;
   role: string;
   url: string;
-  locale: string;
   location: {
     city: string;
     region: string;
@@ -25,7 +24,6 @@ export interface SiteConfig {
   whatsapp: {
     number: string;
     display: string;
-    message: string;
   };
   social: readonly SocialLink[];
   nav: readonly NavItem[];

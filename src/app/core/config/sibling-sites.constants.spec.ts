@@ -1,4 +1,4 @@
-import { PROJECTS } from '@modules/work/data/projects.data';
+import { PROJECT_BASES } from '@modules/work/data/projects.data';
 import { SIBLING_SITE_PATHS, isSiblingSitePath } from './sibling-sites.constants';
 
 describe('isSiblingSitePath', () => {
@@ -16,7 +16,7 @@ describe('isSiblingSitePath', () => {
   });
 
   it('keeps this site routes away from the sibling names', () => {
-    const paths = ['/trabalhos', ...PROJECTS.map((project) => `/${project.slug}`)];
+    const paths = ['/trabalhos', ...PROJECT_BASES.map((project) => `/${project.slug}`)];
 
     paths.forEach((path) => expect(SIBLING_SITE_PATHS).not.toContain(path));
   });

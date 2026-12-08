@@ -7,7 +7,7 @@ const routes: Routes = [
   {
     path: '',
     component: ProjectDetailPageComponent,
-    resolve: { project: projectResolver },
+    resolve: { resolved: projectResolver },
   },
 ];
 

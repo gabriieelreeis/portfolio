@@ -15,12 +15,17 @@ interface MetaEntry {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetailPageComponent {
-  // Bound from the route resolver.
-  readonly project = input.required<Project>();
+  // Bound from the route resolver. It only tells which project is open: the text shown
+  // comes from the projects service, so it follows the language.
+  readonly resolved = input.required<Project>();
 
   private readonly projects = inject(ProjectsService);
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(I18nService);
+
+  protected readonly project = computed(
+    () => this.projects.findBySlug(this.resolved().slug) ?? this.resolved(),
+  );
 
   protected readonly next = computed(() => this.projects.nextAfter(this.project().slug));
 

@@ -1,0 +1,110 @@
+{
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "home": "Gabriel Reis, back to the start",
+    "externalLink": "opens in a new tab",
+    "techList": "Technologies",
+    "gallery": "Project screenshot gallery",
+    "socialNav": "Social media",
+    "language": "Language"
+  },
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "work": "Work",
+    "process": "Process",
+    "contact": "Contact"
+  },
+  "common": {
+    "available": "Available for projects",
+    "requestQuote": "Get a quote",
+    "seeWork": "See my work",
+    "backToWork": "All projects",
+    "nextProject": "Next project",
+    "backToTop": "Back to top",
+    "drag": "drag",
+    "view": "view",
+    "loading": "Loading"
+  },
+  "hero": {
+    "role": "full stack mobile and web developer",
+    "tagFullStack": "Full stack dev",
+    "tagMobile": "Mobile",
+    "tagWeb": "Web",
+    "lead": "I build apps, websites and online stores from scratch to launch. A Flutter specialist, with React, React Native, Angular, Vue, Node.js and PHP in the toolbox.",
+    "badge": "Flutter, end to end",
+    "photoAlt": "Gabriel Reis wearing a cap, sitting at a table and using his phone"
+  },
+  "about": {
+    "eyebrow": "About me",
+    "title": "Curious since the first computer",
+    "statement": "I'm Gabriel, a full stack developer from Belo Horizonte. I turn ideas into apps, websites and stores that really work.",
+    "photoAlt": "Gabriel Reis sitting on the sofa with his hand on his chin",
+    "factsTitle": "Quick facts"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "What I do for you",
+    "lead": "From the first sketch to launch, I take care of the app, the website and everything that runs behind them.",
+    "techTitle": "Everyday technologies"
+  },
+  "work": {
+    "eyebrow": "Work",
+    "title": "Projects that left the drawing board",
+    "lead": "Field apps that work without internet, TV streaming, invoice issuing from the phone and more.",
+    "countLabel": "projects",
+    "ctaTitle": "The next one could be yours",
+    "ctaLead": "Tell me your idea and I'll reply with a simple path forward."
+  },
+  "project": {
+    "problem": "The problem",
+    "solution": "The solution",
+    "features": "What the project does",
+    "technologies": "Technologies",
+    "status": "Status",
+    "role": "My role",
+    "platforms": "Platforms",
+    "year": "Year",
+    "gallery": "Gallery",
+    "galleryHint": "Drag or use the arrows to see every screen",
+    "previous": "Previous screen",
+    "next": "Next screen",
+    "highlights": "Technical challenges",
+    "code": "View code on GitHub",
+    "quoteTitle": "Need something similar?"
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "How I work",
+    "lead": "No mystery: you know what you will get, when, and how to follow along."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Shall we bring your project to life?",
+    "lead": "Tell me your idea. I'll reply with a simple path, a clear scope and a deadline.",
+    "whatsapp": "Chat on WhatsApp",
+    "email": "Send an email",
+    "marquee": "Let's talk",
+    "whatsappMessage": "Hi, Gabriel! I saw your portfolio and I'd like to get a quote.",
+    "emailSubject": "Project quote"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "localTime": "Time in Belo Horizonte",
+    "reduceMotion": "Reduce motion"
+  },
+  "notFound": {
+    "title": "This page is gone",
+    "lead": "The address doesn't exist or has moved.",
+    "cta": "Back to the start"
+  },
+  "seo": {
+    "homeTitle": "Gabriel Reis | Full stack mobile and web developer",
+    "homeDescription": "Portfolio of Gabriel Reis, a full stack developer who specializes in Flutter. Mobile apps, websites, e-commerce and web systems, from scratch to launch.",
+    "projectTitle": "{name} | Gabriel Reis",
+    "notFoundTitle": "Page not found | Gabriel Reis"
+  }
+}

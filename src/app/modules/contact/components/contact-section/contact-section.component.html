@@ -17,7 +17,7 @@
     <div class="contact__actions" grReveal="rise" [grRevealDelay]="120">
       <a
         class="btn btn--primary btn--large"
-        [href]="links.whatsappUrl"
+        [href]="links.whatsappUrl()"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -25,7 +25,7 @@
         <span class="btn__icon" aria-hidden="true">↗</span>
         <span class="visually-hidden">({{ 'a11y.externalLink' | t }})</span>
       </a>
-      <a class="btn btn--large" [href]="links.emailUrl">
+      <a class="btn btn--large" [href]="links.emailUrl()">
         {{ 'contact.email' | t }}
         <span class="btn__icon" aria-hidden="true">↗</span>
       </a>
@@ -35,13 +35,13 @@
       <div>
         <dt>E-mail</dt>
         <dd>
-          <a [href]="links.emailUrl">{{ config.email }}</a>
+          <a [href]="links.emailUrl()">{{ config.email }}</a>
         </dd>
       </div>
       <div>
         <dt>WhatsApp</dt>
         <dd>
-          <a [href]="links.whatsappUrl" target="_blank" rel="noopener noreferrer">
+          <a [href]="links.whatsappUrl()" target="_blank" rel="noopener noreferrer">
             {{ config.whatsapp.display }}
           </a>
         </dd>

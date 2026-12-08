@@ -1,0 +1,15 @@
+<div class="lang" role="group" [attr.aria-label]="'a11y.language' | t">
+  @for (option of options; track option.locale) {
+    <button
+      type="button"
+      class="lang__option"
+      [class.is-active]="i18n.locale() === option.locale"
+      [attr.aria-pressed]="i18n.locale() === option.locale"
+      [attr.lang]="option.locale"
+      [attr.aria-label]="option.name"
+      (click)="select(option.locale)"
+    >
+      {{ option.short }}
+    </button>
+  }
+</div>
