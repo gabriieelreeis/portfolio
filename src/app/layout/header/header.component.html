@@ -1,5 +1,10 @@
 <div class="bar">
-  <a class="logo" routerLink="/" [attr.aria-label]="'a11y.home' | t" (click)="closeMenu()">
+  <a
+    class="logo"
+    [routerLink]="'/' | localePath"
+    [attr.aria-label]="'a11y.home' | t"
+    (click)="closeMenu()"
+  >
     <span aria-hidden="true">GABRIEL<span class="logo__dot">.</span>REIS</span>
   </a>
 
@@ -7,7 +12,9 @@
     <ul class="nav__list">
       @for (item of config.nav; track item.fragment) {
         <li>
-          <a class="nav__link" routerLink="/" [fragment]="item.fragment">{{ item.labelKey | t }}</a>
+          <a class="nav__link" [routerLink]="'/' | localePath" [fragment]="item.fragment">{{
+            item.labelKey | t
+          }}</a>
         </li>
       }
     </ul>
@@ -37,7 +44,12 @@
     <ul class="panel__list">
       @for (item of config.nav; track item.fragment; let i = $index) {
         <li class="panel__item" [style.--i]="i">
-          <a class="panel__link" routerLink="/" [fragment]="item.fragment" (click)="closeMenu()">
+          <a
+            class="panel__link"
+            [routerLink]="'/' | localePath"
+            [fragment]="item.fragment"
+            (click)="closeMenu()"
+          >
             <span class="panel__index" aria-hidden="true">0{{ i + 1 }}</span>
             {{ item.labelKey | t }}
           </a>

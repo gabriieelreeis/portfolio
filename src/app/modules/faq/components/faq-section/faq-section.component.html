@@ -1,0 +1,21 @@
+<section class="faq section" id="perguntas" aria-labelledby="faq-title">
+  <div class="faq__inner">
+    <gr-section-heading
+      index="05"
+      [eyebrow]="'faq.eyebrow' | t"
+      [heading]="'faq.title' | t"
+      [lead]="'faq.lead' | t"
+      headingId="faq-title"
+      tone="mint"
+    />
+
+    <div class="faq__list">
+      @for (entry of entries(); track $index) {
+        <article class="faq__item" grReveal="rise" [grRevealDelay]="($index % 2) * 90">
+          <h3 class="faq__question">{{ entry.question }}</h3>
+          <p class="faq__answer">{{ entry.answer }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

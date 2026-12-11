@@ -75,9 +75,37 @@
       }
     ]
   },
+  "faq": [
+    {
+      "question": "¿Quién es Gabriel Reis?",
+      "answer": "Gabriel Reis es un desarrollador full stack freelance de Belo Horizonte, Brasil, especialista en Flutter, que programa desde los 12 años. Crea apps para Android e iOS, sitios web, tiendas en línea y sistemas web con Flutter, Angular, React/Next.js, React Native, Vue, Node.js y PHP."
+    },
+    {
+      "question": "¿Qué tipo de apps desarrollas?",
+      "answer": "Apps para Android e iOS en Flutter, con una sola base de código. En el portafolio hay apps de campo que funcionan sin internet y sincronizan con el ERP, una app de facturación para microemprendedores, una plataforma de streaming para TV y celular y una app con GPS en tiempo real."
+    },
+    {
+      "question": "¿También creas sitios web y tiendas en línea?",
+      "answer": "Sí. Hago sitios institucionales y landing pages en Angular y React/Next.js, tiendas en línea con catálogo, carrito, pago y envío, y sistemas web con paneles de administración y APIs que se conectan con lo que la empresa ya usa."
+    },
+    {
+      "question": "¿La app puede funcionar sin internet?",
+      "answer": "Puede. En las apps Diário de Obra y Beneficiamento, los datos quedan guardados en el dispositivo y se envían solos al ERP cuando vuelve la conexión. Es el camino adecuado para equipos que trabajan en el campo o con mala señal."
+    },
+    {
+      "question": "¿Cómo es un proyecto contigo?",
+      "answer": "Primero entiendo tu objetivo y propongo el camino más sencillo. Acordamos alcance y plazo, te muestro versiones de prueba durante el desarrollo y, al final, publico en Google Play, en la App Store o en la web, te entrego los accesos y sigo cerca después."
+    },
+    {
+      "question": "¿Cómo pido un presupuesto?",
+      "answer": "Cuéntame tu idea por WhatsApp o por correo, con los botones de la sección de contacto. Te respondo con un camino sencillo, un alcance claro y un plazo."
+    }
+  ],
   "projects": {
     "diario-de-obra": {
       "name": "Diário de Obra",
+      "seoTitle": "Diário de Obra: app Flutter sin conexión | Gabriel Reis",
+      "seoDescription": "App en Flutter para Android e iOS que sustituye el diario de obra en papel: funciona sin internet, recoge firmas, genera el PDF y sincroniza con el ERP.",
       "category": "App de campo",
       "tagline": "El diario de obra en papel se convirtió en una app que funciona sin internet.",
       "summary": "Aplicación para celular que sustituye el Informe Diario de Obra (RDO) en papel. El equipo registra en la obra lo que ocurrió en el día, recoge las firmas en la pantalla y genera el informe en PDF.",
@@ -125,6 +153,8 @@
     },
     "beneficiamento": {
       "name": "Beneficiamento",
+      "seoTitle": "Beneficiamento: app Flutter para industria | Gabriel Reis",
+      "seoDescription": "App Flutter sin conexión para la producción agroindustrial: registra materia prima y producto terminado, calcula rendimiento y pérdida y sincroniza con el ERP.",
       "category": "App de planta de producción",
       "tagline": "Rendimiento y pérdida de cada lote calculados al instante, en la planta.",
       "summary": "App para registrar el procesamiento de la producción agroindustrial: la transformación de materia prima en producto terminado, como la selección y el empaque de frutas y verduras o el deshuesado de carne.",
@@ -170,6 +200,8 @@
     },
     "mei-facil": {
       "name": "MEI Fácil",
+      "seoTitle": "MEI Fácil: app de facturación en Flutter | Gabriel Reis",
+      "seoDescription": "App en Flutter con back end en Node.js que emite la factura de servicios del microemprendedor brasileño (MEI) y le ayuda a pagar la cuota mensual.",
       "category": "App y back end propio",
       "tagline": "Factura de servicios y cuota del MEI desde el celular, sin portales del gobierno.",
       "summary": "Aplicación que simplifica la vida del microemprendedor individual (MEI): emite la factura de servicios (NFS-e), muestra si el MEI está al día y ayuda a pagar la cuota mensual (DAS).",
@@ -216,6 +248,8 @@
     },
     "streaming-tv": {
       "name": "Streaming para TV",
+      "seoTitle": "Streaming para Android TV en Flutter | Gabriel Reis",
+      "seoDescription": "Plataforma de streaming hecha desde cero: una app Flutter para Android TV, web y celular, con navegación por control remoto y API propia en PHP y MySQL.",
       "category": "Plataforma de streaming",
       "tagline": "Una sola app para Smart TV, navegador y celular, con API propia.",
       "summary": "Plataforma de streaming de películas y series hecha desde cero, con front end en Flutter para Android TV, web y celular y una API REST en PHP.",
@@ -261,6 +295,8 @@
     },
     "yt-essentials": {
       "name": "YT Essentials",
+      "seoTitle": "YT Essentials: extensión de YouTube | Gabriel Reis",
+      "seoDescription": "Extensión para Chrome en React y TypeScript: historial local de videos, resolución y subtítulos automáticos y menos retraso en vivo. Descárgala.",
       "category": "Extensión para Chrome",
       "tagline": "Cinco funciones que le faltaban a YouTube, en una extensión ligera.",
       "summary": "Extensión para Chrome que guarda lo que ya viste, define la resolución, activa los subtítulos, reduce el retraso de las transmisiones en vivo y salta los videos ya vistos.",
@@ -291,6 +327,8 @@
     },
     "simulador-de-emprestimo": {
       "name": "Simulador de préstamos",
+      "seoTitle": "Simulador de préstamos en Flutter | Gabriel Reis",
+      "seoDescription": "App en Flutter para Android e iOS con API en Laravel que simula un préstamo personal y compara las cuotas y los intereses de cada institución.",
       "category": "App Flutter y API",
       "tagline": "Compara opciones de préstamo personal en pocos toques.",
       "summary": "App en Flutter que simula un préstamo personal y muestra, lado a lado, las opciones de cada institución.",
@@ -314,6 +352,8 @@
     },
     "hora-do-lixo": {
       "name": "Hora do Lixo",
+      "seoTitle": "Hora do Lixo: app Flutter con GPS | Gabriel Reis",
+      "seoDescription": "App en Flutter con un servicio en Node.js que avisa a los vecinos cuando se acerca el camión de la basura, con mapa en tiempo real y notificaciones.",
       "category": "App con GPS en tiempo real",
       "tagline": "Avisa cuando el camión de la basura se acerca a casa.",
       "summary": "Mi primer proyecto real en Flutter: una app que avisa a los vecinos cuando llega el camión de la basura, en los días de recogida de cada barrio.",
@@ -343,6 +383,8 @@
     },
     "app-beba": {
       "name": "App Beba!",
+      "seoTitle": "App Beba!: ventas en eventos con Ionic | Gabriel Reis",
+      "seoDescription": "App en Ionic para Android e iOS que organiza las ventas dentro de eventos: billetera con saldo y depósito por Pix y control de stock de cada comerciante.",
       "category": "Ventas en eventos",
       "tagline": "Ventas y stock dentro de eventos, con pago desde la propia app.",
       "summary": "Aplicación para gestionar las ventas dentro de eventos: el público paga desde la propia app y cada comerciante controla su stock.",
@@ -364,6 +406,8 @@
     },
     "star-wars": {
       "name": "App Star Wars",
+      "seoTitle": "App Star Wars en Flutter con MobX | Gabriel Reis",
+      "seoDescription": "Proyecto personal en Flutter sobre la API pública de Star Wars: personajes y películas, favoritos sin conexión en SQLite y avatar personalizable.",
       "category": "Proyecto personal",
       "tagline": "Personajes y películas de la saga, con favoritos que funcionan sin conexión.",
       "summary": "App en Flutter que consume la API pública de Star Wars y lista personajes y películas, con favoritos guardados en el dispositivo y un perfil con avatar personalizable.",

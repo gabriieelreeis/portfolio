@@ -22,7 +22,7 @@
         </li>
       }
       <li class="work__item">
-        <a class="work__cta" routerLink="/" fragment="contato" grReveal="rise">
+        <a class="work__cta" [routerLink]="'/' | localePath" fragment="contato" grReveal="rise">
           <gr-sticker class="work__cta-sticker" shape="smile" color="sun" />
           <span class="work__cta-title">{{ 'work.ctaTitle' | t }}</span>
           <span class="work__cta-lead">{{ 'work.ctaLead' | t }}</span>

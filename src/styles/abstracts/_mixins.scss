@@ -24,7 +24,8 @@
 
 // Component styles are encapsulated, so the motion preference set on <html> is reached through
 // :host-context. Use these mixins in component stylesheets only.
-$motion-context: ':host-context(html:not(.reduced-motion))';
+// Without JavaScript the page keeps the "no-js" class and nothing starts hidden.
+$motion-context: ':host-context(html:not(.reduced-motion, .no-js))';
 $reduced-motion-context: ':host-context(html.reduced-motion)';
 
 @mixin in-context($context) {

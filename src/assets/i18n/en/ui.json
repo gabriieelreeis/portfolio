@@ -93,6 +93,11 @@
     "title": "How I work",
     "lead": "No mystery: you know what you will get, when, and how to follow along."
   },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Common questions",
+    "lead": "Straight answers about what I do and how a project works."
+  },
   "contact": {
     "eyebrow": "Contact",
     "title": "Shall we bring your project to life?",
@@ -114,9 +119,9 @@
     "cta": "Back to the start"
   },
   "seo": {
-    "homeTitle": "Gabriel Reis | Full stack mobile and web developer",
-    "homeDescription": "Portfolio of Gabriel Reis, a full stack developer who specializes in Flutter. Mobile apps, websites, e-commerce and web systems, from scratch to launch.",
-    "projectTitle": "{name} | Gabriel Reis",
+    "homeTitle": "Gabriel Reis | Freelance Flutter and web developer",
+    "homeDescription": "Gabriel Reis, freelance Flutter developer in Belo Horizonte, Brazil: Android and iOS apps, Angular and React/Next.js websites, online stores and web systems.",
+    "jobTitle": "Freelance Flutter and full stack developer",
     "notFoundTitle": "Page not found | Gabriel Reis"
   }
 }

@@ -1,7 +1,7 @@
 <article class="detail">
   <header class="detail__hero" [class]="'bg-' + project().color">
     <div class="detail__hero-inner">
-      <a class="detail__back pill pill--card" routerLink="/" fragment="trabalhos">
+      <a class="detail__back pill pill--card" [routerLink]="'/' | localePath" fragment="trabalhos">
         <span aria-hidden="true">←</span> {{ 'common.backToWork' | t }}
       </a>
 
@@ -98,7 +98,7 @@
           {{ 'project.install.lead' | t }}
         </p>
         <div class="detail__download" grReveal="rise" [grRevealDelay]="120">
-          <a class="btn btn--primary btn--large" [href]="download.path" download>
+          <a class="btn btn--primary btn--large" [href]="'/' + download.path" download>
             {{ 'project.install.button' | t }}
             <span class="btn__icon" aria-hidden="true">↓</span>
           </a>
@@ -125,7 +125,7 @@
   <section class="detail__quote" aria-labelledby="quote-title">
     <gr-sticker class="detail__quote-sticker" shape="smile" color="sun" grDraggable />
     <h2 class="detail__quote-title" id="quote-title" [grSplitText]="'project.quoteTitle' | t"></h2>
-    <a class="btn btn--primary btn--large" routerLink="/" fragment="contato">
+    <a class="btn btn--primary btn--large" [routerLink]="'/' | localePath" fragment="contato">
       {{ 'common.requestQuote' | t }}
       <span class="btn__icon" aria-hidden="true">↗</span>
     </a>
@@ -134,7 +134,7 @@
   <a
     class="detail__next"
     [class]="'bg-' + next().color"
-    [routerLink]="['/trabalhos', next().slug]"
+    [routerLink]="'/trabalhos/' + next().slug | localePath"
     (click)="activateNext()"
     data-cursor="view"
   >

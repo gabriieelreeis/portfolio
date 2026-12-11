@@ -93,6 +93,11 @@
     "title": "Como eu trabalho",
     "lead": "Sem mistério: você sabe o que vai receber, quando e como acompanhar."
   },
+  "faq": {
+    "eyebrow": "Dúvidas",
+    "title": "Perguntas frequentes",
+    "lead": "Respostas diretas sobre o que eu faço e como funciona um projeto."
+  },
   "contact": {
     "eyebrow": "Contato",
     "title": "Vamos tirar o seu projeto do papel?",
@@ -114,9 +119,9 @@
     "cta": "Voltar ao início"
   },
   "seo": {
-    "homeTitle": "Gabriel Reis | Desenvolvedor full stack mobile e web",
-    "homeDescription": "Portfólio de Gabriel Reis, desenvolvedor full stack especialista em Flutter. Apps mobile, sites, e-commerce e sistemas web, do zero à publicação.",
-    "projectTitle": "{name} | Gabriel Reis",
+    "homeTitle": "Gabriel Reis | Desenvolvedor Flutter e web freelancer",
+    "homeDescription": "Gabriel Reis, desenvolvedor Flutter freelancer em Belo Horizonte: apps Android e iOS, sites em Angular e React/Next.js, lojas virtuais e sistemas web.",
+    "jobTitle": "Desenvolvedor Flutter e full stack freelancer",
     "notFoundTitle": "Página não encontrada | Gabriel Reis"
   }
 }

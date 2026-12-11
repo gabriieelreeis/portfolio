@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { BROWSER_WINDOW } from '../platform/browser-window.token';
 import {
   FINE_POINTER_QUERY,
   REDUCED_MOTION_CLASS,
@@ -10,7 +11,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class MotionService {
   private readonly document = inject(DOCUMENT);
-  private readonly window = this.document.defaultView;
+  private readonly window = inject(BROWSER_WINDOW);
 
   private readonly systemReduced = signal(this.matches(REDUCED_MOTION_QUERY));
   private readonly userChoice = signal<boolean | null>(this.readChoice());

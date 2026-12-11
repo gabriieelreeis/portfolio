@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
-import { I18nService, SeoService } from '@core';
+import { I18nService, SITE_CONFIG, SeoService } from '@core';
 import { Project, ProjectsService } from '@modules/work';
 import { INSTALL_STEP_KEYS } from './project-detail-page.constants';
+import { projectSchema } from './project-detail-page.schema';
 
 interface MetaEntry {
   label: string;
@@ -23,6 +24,7 @@ export class ProjectDetailPageComponent {
   private readonly projects = inject(ProjectsService);
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(I18nService);
+  private readonly config = inject(SITE_CONFIG);
 
   protected readonly installSteps = INSTALL_STEP_KEYS;
 
@@ -56,10 +58,18 @@ export class ProjectDetailPageComponent {
 
       this.projects.activeSlug.set(project.slug);
       this.seo.update({
-        title: this.i18n.translate('seo.projectTitle', { name: project.name }),
-        description: project.summary,
+        title: project.seoTitle,
+        description: project.seoDescription,
         path: `/trabalhos/${project.slug}`,
+        image: project.slug,
         type: 'article',
+        schema: projectSchema(this.config, {
+          locale: this.i18n.locale(),
+          project,
+          jobTitle: this.i18n.translate('seo.jobTitle'),
+          about: this.i18n.content().faq[0].answer,
+          workLabel: this.i18n.translate('nav.work'),
+        }),
       });
     });
   }

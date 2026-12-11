@@ -1,15 +1,15 @@
 <div class="lang" role="group" [attr.aria-label]="'a11y.language' | t">
-  @for (option of options; track option.locale) {
-    <button
-      type="button"
+  @for (link of links(); track link.locale) {
+    <a
       class="lang__option"
-      [class.is-active]="i18n.locale() === option.locale"
-      [attr.aria-pressed]="i18n.locale() === option.locale"
-      [attr.lang]="option.locale"
-      [attr.aria-label]="option.name"
-      (click)="select(option.locale)"
+      [routerLink]="link.path"
+      [class.is-active]="i18n.locale() === link.locale"
+      [attr.aria-current]="i18n.locale() === link.locale ? 'true' : null"
+      [attr.hreflang]="link.locale"
+      [attr.lang]="link.locale"
+      [attr.aria-label]="link.name"
     >
-      {{ option.short }}
-    </button>
+      {{ link.short }}
+    </a>
   }
 </div>

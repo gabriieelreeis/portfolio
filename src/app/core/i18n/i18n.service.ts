@@ -1,7 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { DEFAULT_DICTIONARY, DICTIONARY_LOADERS } from './dictionary.loaders';
-import { detectLocale } from './detect-locale';
 import { Content } from './content.types';
 import { Dictionary, TranslationKey, TranslationParams } from './i18n.types';
 import { DEFAULT_LOCALE } from './locale.constants';
@@ -12,7 +11,7 @@ interface LanguageState {
   dictionary: Dictionary;
 }
 
-// The language is never stored: each visit starts from the browser language.
+// The language comes from the address (/, /en/, /es/) and is never stored.
 @Injectable({ providedIn: 'root' })
 export class I18nService {
   private readonly document = inject(DOCUMENT);
@@ -30,11 +29,6 @@ export class I18nService {
     effect(() => {
       this.document.documentElement.lang = this.locale();
     });
-  }
-
-  // Runs before the first render, so the page never flashes in the wrong language.
-  async init(): Promise<void> {
-    await this.use(detectLocale(this.document.defaultView?.navigator.languages ?? []));
   }
 
   async use(locale: Locale): Promise<void> {

@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
+import { BROWSER_WINDOW } from '../platform/browser-window.token';
 import { InViewCallback, InViewOptions } from './in-view.types';
 
 interface Entry {
@@ -10,11 +10,16 @@ interface Entry {
 // One shared IntersectionObserver for every reveal/parallax element on the page.
 @Injectable({ providedIn: 'root' })
 export class InViewService {
-  private readonly window = inject(DOCUMENT).defaultView;
+  private readonly window = inject(BROWSER_WINDOW);
   private readonly entries = new Map<Element, Entry>();
   private observer: IntersectionObserver | null = null;
 
   observe(element: Element, callback: InViewCallback, options: InViewOptions = {}): () => void {
+    // While pre-rendering nothing is on screen yet.
+    if (!this.window) {
+      return () => undefined;
+    }
+
     const observer = this.getObserver();
 
     if (!observer) {

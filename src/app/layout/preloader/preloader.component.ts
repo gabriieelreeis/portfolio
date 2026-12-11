@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MotionService, ScrollService } from '@core';
+import { BROWSER_WINDOW, MotionService, ScrollService } from '@core';
 import { IntroService } from '@core/motion/intro.service';
 import { PRELOADER_COLORS, PRELOADER_COUNT_MS, PRELOADER_LEAVE_MS } from './preloader.constants';
 
@@ -25,7 +24,7 @@ export class PreloaderComponent implements OnInit, OnDestroy {
   protected readonly leaving = signal(false);
   protected readonly removed = signal(false);
 
-  private readonly window = inject(DOCUMENT).defaultView;
+  private readonly window = inject(BROWSER_WINDOW);
   private readonly motion = inject(MotionService);
   private readonly intro = inject(IntroService);
   private readonly scroll = inject(ScrollService);
@@ -33,7 +32,12 @@ export class PreloaderComponent implements OnInit, OnDestroy {
   private timer: ReturnType<typeof setTimeout> | null = null;
 
   ngOnInit(): void {
-    if (this.motion.reduced() || !this.window) {
+    // The curtain is part of the pre-rendered page; it only moves in the browser.
+    if (!this.window) {
+      return;
+    }
+
+    if (this.motion.reduced()) {
       this.removed.set(true);
       this.intro.finish();
       return;

@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { I18nService, MotionService } from '@core';
+import { BROWSER_WINDOW, I18nService, MotionService } from '@core';
 import { filter } from 'rxjs';
 import { CursorState } from './cursor.types';
 
@@ -45,7 +45,7 @@ export class CursorComponent implements OnDestroy {
   });
 
   private readonly document = inject(DOCUMENT);
-  private readonly window = this.document.defaultView;
+  private readonly window = inject(BROWSER_WINDOW);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly motion = inject(MotionService);
   private readonly i18n = inject(I18nService);

@@ -2,12 +2,13 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, effect, inject, untracked } from '@angular/core';
 import Lenis from 'lenis';
 import { MotionService } from '../motion/motion.service';
+import { BROWSER_WINDOW } from '../platform/browser-window.token';
 import { ScrollFrame, ScrollFrameListener, ScrollToOptions } from './scroll.types';
 
 @Injectable({ providedIn: 'root' })
 export class ScrollService {
   private readonly document = inject(DOCUMENT);
-  private readonly window = this.document.defaultView;
+  private readonly window = inject(BROWSER_WINDOW);
   private readonly motion = inject(MotionService);
 
   private readonly listeners = new Set<ScrollFrameListener>();
@@ -39,6 +40,8 @@ export class ScrollService {
     const offset = options.offset ?? 0;
 
     if (this.lenis) {
+      // After a page change Lenis may still hold the height of the previous page.
+      this.lenis.resize();
       this.lenis.scrollTo(target, { immediate, offset, force: true });
       return;
     }

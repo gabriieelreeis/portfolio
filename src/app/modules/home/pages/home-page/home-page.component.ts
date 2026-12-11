@@ -1,15 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnDestroy,
-  afterNextRender,
-  effect,
-  inject,
-  signal,
-} from '@angular/core';
-import { I18nService, SeoService } from '@core';
-import { IntroService } from '@core/motion/intro.service';
-import { HOME_SECTION_COUNT, HOME_SECTION_STEP_MS } from './home-page.constants';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
+import { I18nService, SITE_CONFIG, SeoService } from '@core';
+import { homeSchema } from './home-page.schema';
 
 @Component({
   selector: 'gr-home-page',
@@ -18,42 +9,30 @@ import { HOME_SECTION_COUNT, HOME_SECTION_STEP_MS } from './home-page.constants'
   styleUrl: './home-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomePageComponent implements OnDestroy {
+export class HomePageComponent {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(I18nService);
-  private readonly intro = inject(IntroService);
-  private timer: ReturnType<typeof setTimeout> | null = null;
-
-  // On the first visit the sections below the hero are rendered one per task, right after the
-  // first paint, so the page shows up sooner on slow devices. Later visits render everything.
-  protected readonly visibleSections = signal(this.intro.done() ? HOME_SECTION_COUNT : 0);
+  private readonly config = inject(SITE_CONFIG);
 
   constructor() {
-    afterNextRender(() => this.renderNextSection());
+    effect(() => {
+      const title = this.i18n.translate('seo.homeTitle');
+      const description = this.i18n.translate('seo.homeDescription');
 
-    effect(() =>
       this.seo.update({
-        title: this.i18n.translate('seo.homeTitle'),
-        description: this.i18n.translate('seo.homeDescription'),
+        title,
+        description,
         path: '/',
-      }),
-    );
-  }
-
-  ngOnDestroy(): void {
-    if (this.timer) {
-      clearTimeout(this.timer);
-    }
-  }
-
-  private renderNextSection(): void {
-    if (this.visibleSections() >= HOME_SECTION_COUNT) {
-      return;
-    }
-
-    this.timer = setTimeout(() => {
-      this.visibleSections.update((count) => count + 1);
-      this.renderNextSection();
-    }, HOME_SECTION_STEP_MS);
+        image: 'home',
+        type: 'website',
+        schema: homeSchema(this.config, {
+          locale: this.i18n.locale(),
+          title,
+          description,
+          jobTitle: this.i18n.translate('seo.jobTitle'),
+          faq: this.i18n.content().faq,
+        }),
+      });
+    });
   }
 }

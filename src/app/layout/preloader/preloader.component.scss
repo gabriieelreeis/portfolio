@@ -1,5 +1,11 @@
 @use 'abstracts' as *;
 
+// The curtain is in the pre-rendered HTML: never cover the page when it cannot be lifted.
+:host-context(html.no-js),
+:host-context(html.reduced-motion) {
+  display: none;
+}
+
 .preloader {
   position: fixed;
   inset: 0;

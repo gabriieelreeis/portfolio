@@ -27,5 +27,8 @@ export interface SiteConfig {
   };
   social: readonly SocialLink[];
   nav: readonly NavItem[];
-  ogImage: string;
+  // Portrait used in the structured data.
+  photo: string;
+  // Technologies declared in the structured data.
+  skills: readonly string[];
 }

@@ -11,6 +11,7 @@ import { ParallaxDirective } from './directives/parallax.directive';
 import { RevealDirective } from './directives/reveal.directive';
 import { SplitTextDirective } from './directives/split-text.directive';
 import { TiltDirective } from './directives/tilt.directive';
+import { LocalePathPipe } from './pipes/locale-path.pipe';
 import { TranslatePipe } from './pipes/translate.pipe';
 
 const DECLARATIONS = [
@@ -25,6 +26,7 @@ const DECLARATIONS = [
   RevealDirective,
   SplitTextDirective,
   TiltDirective,
+  LocalePathPipe,
   TranslatePipe,
 ];
 

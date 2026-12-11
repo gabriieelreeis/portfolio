@@ -1,43 +1,87 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-YzcMBwnoBhVj15eULUBBYvdbth4Q8meM08M2SeRc/5w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'"
     />
+    <script data-boot>
+      // Runs before the first paint. Its hash is in the CSP above: after editing it, run the
+      // build and copy the hash it asks for.
+      (function (page, win) {
+        var root = page.documentElement;
+        var path = win.location.pathname;
+
+        // Paths of the other sites that share this origin are left alone.
+        if (/^\/(escala-motoristas|crud-angular-basico|snakes)(\/|$)/.test(path)) return;
+
+        root.classList.remove('no-js');
+
+        try {
+          var saved = win.localStorage.getItem('gr-reduced-motion');
+          if (saved ? saved === '1' : win.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            root.classList.add('reduced-motion');
+          }
+        } catch (error) {
+          // Storage may be blocked.
+        }
+
+        // A visitor arriving from outside gets the language of the browser. Crawlers are not
+        // redirected, so each address keeps the language it is indexed in.
+        if (!/^\/($|trabalhos\/)/.test(path)) return;
+        if (
+          /bot|crawl|spider|slurp|lighthouse|google-inspectiontool/i.test(win.navigator.userAgent)
+        )
+          return;
+        if (page.referrer.indexOf(win.location.origin + '/') === 0) return;
+
+        var languages = win.navigator.languages || [win.navigator.language];
+
+        for (var i = 0; i < languages.length; i++) {
+          var code = String(languages[i]).slice(0, 2).toLowerCase();
+
+          if (code === 'pt') return;
+
+          if (code === 'en' || code === 'es') {
+            win.location.replace('/' + code + path + win.location.search + win.location.hash);
+            return;
+          }
+        }
+      })(document, window);
+    </script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Gabriel Reis | Desenvolvedor full stack mobile e web</title>
+    <title>Gabriel Reis | Desenvolvedor Flutter e web freelancer</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Portfólio de Gabriel Reis, desenvolvedor full stack especialista em Flutter. Apps mobile, sites, e-commerce e sistemas web, do zero à publicação."
+      content="Gabriel Reis, desenvolvedor Flutter freelancer em Belo Horizonte: apps Android e iOS, sites em Angular e React/Next.js, lojas virtuais e sistemas web."
     />
     <meta name="author" content="Gabriel Reis" />
     <meta name="theme-color" content="#f4eee2" />
-    <link rel="canonical" href="__SITE_URL__/" />
 
+    <!-- Each page replaces these (see SeoService). -->
     <meta property="og:site_name" content="Gabriel Reis" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="__SITE_URL__/" />
-    <meta property="og:title" content="Gabriel Reis | Desenvolvedor full stack mobile e web" />
+    <meta property="og:title" content="Gabriel Reis | Desenvolvedor Flutter e web freelancer" />
     <meta
       property="og:description"
-      content="Apps mobile, sites, e-commerce e sistemas web, do zero à publicação. Especialista em Flutter."
+      content="Gabriel Reis, desenvolvedor Flutter freelancer em Belo Horizonte: apps Android e iOS, sites em Angular e React/Next.js, lojas virtuais e sistemas web."
     />
-    <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image" content="__SITE_URL__/og/pt-BR/home.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Gabriel Reis, desenvolvedor full stack mobile e web" />
+    <meta property="og:image:alt" content="Gabriel Reis | Desenvolvedor Flutter e web freelancer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Gabriel Reis | Desenvolvedor full stack mobile e web" />
+    <meta name="twitter:title" content="Gabriel Reis | Desenvolvedor Flutter e web freelancer" />
     <meta
       name="twitter:description"
-      content="Apps mobile, sites, e-commerce e sistemas web, do zero à publicação. Especialista em Flutter."
+      content="Gabriel Reis, desenvolvedor Flutter freelancer em Belo Horizonte: apps Android e iOS, sites em Angular e React/Next.js, lojas virtuais e sistemas web."
     />
-    <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
+    <meta name="twitter:image" content="__SITE_URL__/og/pt-BR/home.jpg" />
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
@@ -56,64 +100,11 @@
       type="font/woff2"
       crossorigin
     />
-
-    <link
-      rel="preload"
-      as="image"
-      type="image/avif"
-      imagesrcset="
-        assets/images/profile/gabriel-reis-480.avif 480w,
-        assets/images/profile/gabriel-reis-900.avif 900w
-      "
-      imagesizes="(min-width: 64rem) 22rem, 62vw"
-      fetchpriority="high"
-    />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Gabriel Reis",
-        "url": "__SITE_URL__/",
-        "image": "__SITE_URL__/og-image.jpg",
-        "jobTitle": "Desenvolvedor full stack mobile e web",
-        "description": "Desenvolvedor full stack especialista em Flutter. Cria apps mobile, sites, e-commerce e sistemas web.",
-        "email": "mailto:gabriieelreeis@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Belo Horizonte",
-          "addressRegion": "MG",
-          "addressCountry": "BR"
-        },
-        "knowsAbout": [
-          "Flutter",
-          "Dart",
-          "React Native",
-          "React",
-          "Angular",
-          "Vue",
-          "Node.js",
-          "PHP"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/gabriel-reis-b26193114/",
-          "https://github.com/gabriieelreeis",
-          "https://www.instagram.com/gabriieelreeis",
-          "https://behance.net/gabriieelreeis"
-        ]
-      }
-    </script>
   </head>
   <body>
     <gr-root></gr-root>
     <p id="foreign-path" hidden style="padding: 2rem; font-family: system-ui, sans-serif">
       Página não encontrada. <a href="/">Ir para o site de Gabriel Reis</a>
     </p>
-    <noscript>
-      <p style="padding: 2rem; font-family: system-ui, sans-serif">
-        Gabriel Reis, desenvolvedor full stack mobile e web. Este site precisa de JavaScript para
-        funcionar. Contato: gabriieelreeis@gmail.com
-      </p>
-    </noscript>
   </body>
 </html>

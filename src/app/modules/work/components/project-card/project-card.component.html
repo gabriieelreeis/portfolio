@@ -20,7 +20,11 @@
     </p>
 
     <h3 class="project__title">
-      <a class="project__link" [routerLink]="['/trabalhos', project().slug]" (click)="activate()">
+      <a
+        class="project__link"
+        [routerLink]="'/trabalhos/' + project().slug | localePath"
+        (click)="activate()"
+      >
         {{ project().name }}
       </a>
     </h3>

@@ -7,7 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { I18nService, MotionService, SITE_CONFIG, ScrollService } from '@core';
+import { BROWSER_WINDOW, I18nService, MotionService, SITE_CONFIG, ScrollService } from '@core';
 
 @Component({
   selector: 'gr-footer',
@@ -23,6 +23,7 @@ export class FooterComponent implements OnInit, OnDestroy {
 
   private readonly scroll = inject(ScrollService);
   private readonly i18n = inject(I18nService);
+  private readonly window = inject(BROWSER_WINDOW);
   private readonly now = signal(new Date());
   private readonly formatter = computed(
     () =>
@@ -33,10 +34,17 @@ export class FooterComponent implements OnInit, OnDestroy {
       }),
   );
 
-  protected readonly localTime = computed(() => this.formatter().format(this.now()));
+  // The pre-rendered page cannot know the time of the visit.
+  protected readonly localTime = computed(() =>
+    this.window ? this.formatter().format(this.now()) : '--:--',
+  );
   private timer: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
+    if (!this.window) {
+      return;
+    }
+
     this.timer = setInterval(() => this.now.set(new Date()), 20_000);
   }
 

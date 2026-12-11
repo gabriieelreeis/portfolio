@@ -9,8 +9,16 @@ export interface ProcessStepTexts {
   description: string;
 }
 
+export interface FaqTexts {
+  question: string;
+  answer: string;
+}
+
 export interface ProjectTexts {
   name: string;
+  // Title and description shown by search engines.
+  seoTitle: string;
+  seoDescription: string;
   category: string;
   tagline: string;
   summary: string;
@@ -36,5 +44,7 @@ export interface Content {
   };
   services: Readonly<Record<string, ServiceTexts>>;
   process: { steps: readonly ProcessStepTexts[] };
+  // The first answer introduces the person; it is also used in the structured data.
+  faq: readonly FaqTexts[];
   projects: Readonly<Record<string, ProjectTexts>>;
 }

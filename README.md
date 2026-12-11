@@ -4,7 +4,8 @@ Personal portfolio of Gabriel Reis, full stack mobile and web developer.
 Single page with sections plus one detail page per project, built with Angular.
 
 - **Stack:** Angular 22 (NgModules, signals, zoneless), TypeScript strict, SCSS
-- **Output:** static build, no SSR, no service worker
+- **Output:** static HTML, pre-rendered at build time (one page per project and language),
+  no server, no service worker
 - **Address:** https://gabriieelreeis.github.io/ (served by the
   [gabriieelreeis.github.io](https://github.com/gabriieelreeis/gabriieelreeis.github.io)
   repository)
@@ -15,7 +16,7 @@ Single page with sections plus one detail page per project, built with Angular.
 npm ci            # install the exact versions from package-lock.json
 npm start         # dev server at http://localhost:4200
 npm run start:lan # dev server reachable from the local network
-npm run build     # production build in dist/portfolio/browser (+ 404.html and project pages)
+npm run build     # pre-rendered build in dist/portfolio/browser (+ 404.html, sitemap.xml)
 npm run lint      # ESLint (angular-eslint) on .ts and .html
 npm test          # unit tests (Vitest)
 npm run format    # Prettier
@@ -33,24 +34,26 @@ src/
 │   │   ├── i18n/             Typed translation service over assets/i18n
 │   │   ├── motion/           Reduced motion preference and intro state
 │   │   ├── scroll/           Smooth scroll (Lenis) and anchor/route scrolling
-│   │   ├── seo/              Title, description, canonical and Open Graph per page
+│   │   ├── seo/              Title, description, canonical, hreflang, Open Graph and JSON-LD per page
 │   │   └── viewport/         Shared IntersectionObserver
 │   ├── layout/               Shell: header, footer, preloader, cursor, main layout
 │   ├── shared/               Reusable, stateless building blocks
 │   │   ├── components/       picture, phone-frame, browser-frame, sticker, marquee, section-heading
 │   │   ├── directives/       reveal, split-text, parallax, tilt, draggable
-│   │   ├── pipes/            translate (`t`)
+│   │   ├── pipes/            translate (`t`), localePath
 │   │   └── types/
 │   ├── modules/              One module per area of the site
-│   │   ├── home/             Home page (route "/") and hero
+│   │   ├── home/             Home page ("/", "/en/", "/es/") and hero
 │   │   ├── about/            About section
 │   │   ├── services/         Services section, cards and technology lists
 │   │   ├── work/             Project data, cards, covers and the work section
 │   │   ├── process/          Work process section
+│   │   ├── faq/              Questions and answers section
 │   │   ├── contact/          Contact section
 │   │   ├── project-detail/   Lazy route "/trabalhos/:slug"
 │   │   └── not-found/        Lazy 404 route
 │   ├── app.module.ts
+│   ├── app.server.module.ts  Used only to pre-render (routes in app.routes.server.ts)
 │   └── app-routing.module.ts
 ├── assets/
 │   ├── fonts/                Self-hosted fonts (OFL, see fonts/README.md)
@@ -63,8 +66,9 @@ src/
 │   ├── components/           Global classes: buttons, pills, surfaces
 │   └── utilities/            Accessibility helpers and motion utilities
 └── styles.scss
-public/                       Copied as is: robots.txt, sitemap.xml, icons, og-image
-tools/postbuild.mjs           Writes 404.html and one entry page per project after the build
+public/                       Copied as is: robots.txt, icons, share images (og/), downloads
+tools/postbuild.mjs           Writes 404.html, sitemap.xml and llms.txt and checks every page
+tools/og-images.mjs           Draws the 1200x630 share image of every page
 ```
 
 ## Conventions
@@ -91,19 +95,30 @@ tools/postbuild.mjs           Writes 404.html and one entry page per project aft
 
 Portuguese (`pt-BR`, the default), English (`en`) and Spanish (`es`).
 
-- On load the site picks the first language of the browser list (`navigator.languages`) that it
-  has, and falls back to Portuguese. The PT / EN / ES switcher in the header and in the mobile
-  menu changes it on the fly. The choice is not stored (no cookie, no storage): every visit
-  starts from the browser language.
+- Each language has its own address: `/`, `/en/`, `/es/` and `/<language>/trabalhos/<slug>`
+  (no prefix for Portuguese). The address decides the language.
+- A visitor arriving from outside at a Portuguese address with an English or Spanish browser is
+  sent to that language (inline script in `src/index.html`). Crawlers are not redirected. The
+  PT / EN / ES switcher is made of plain links. Nothing is stored.
 - `ui.json` holds the interface strings (pipe `t`, typed keys); `content.json` holds the copy of
-  about, services, process and every project, keyed by service id and project slug.
-- Portuguese is bundled with the app; English and Spanish are separate lazy chunks fetched only
-  when needed. `I18nService` loads the language before the first render.
+  about, services, process, questions and every project, keyed by service id and project slug.
+- Internal links go through the `localePath` pipe.
 - To add a language: create `ui.json` and `content.json` in a new folder, add it to
-  `LOCALE_OPTIONS` (`core/i18n/locale.constants.ts`) and to `DICTIONARY_LOADERS`. A test checks
-  that every language has the same keys, list sizes and placeholders.
-- The static page of each project written by `tools/postbuild.mjs` (title, description and
-  Open Graph for link previews) is in Portuguese.
+  `LOCALE_OPTIONS` (`core/i18n/locale.constants.ts`), `DICTIONARY_LOADERS`, the list in
+  `tools/postbuild.mjs` and `tools/og-images.mjs` and the inline script. A test checks that every
+  language has the same keys, list sizes and placeholders.
+
+## Search engines and AI assistants
+
+- Every page is written as complete HTML at build time, so it can be read without JavaScript.
+- `SeoService` sets title, description, canonical, `hreflang` (with `x-default`), Open Graph,
+  Twitter Card and JSON-LD (`Person`, `WebSite`, `ProfilePage`, `FAQPage` on the home;
+  `CreativeWork` or `SoftwareApplication` and `BreadcrumbList` on projects).
+- Search titles and descriptions are `seoTitle` / `seoDescription` in each `content.json`.
+- `sitemap.xml` (with the language alternates) and `llms.txt` are generated by the build.
+- The build fails if a page has no single `<h1>`, canonical, JSON-LD or share image, or if two
+  pages have the same title.
+- Audit reports are in `docs/`.
 
 ## Content
 
@@ -115,12 +130,18 @@ Portuguese (`pt-BR`, the default), English (`en`) and Spanish (`es`).
 | Project copy (all languages)    | `src/assets/i18n/<locale>/content.json`      |
 | Project ids, years, images      | `src/app/modules/work/data/projects.data.ts` |
 | Colors, icons, technologies     | `src/app/modules/*/data/`                    |
-| SEO defaults, JSON-LD, CSP      | `src/index.html`                             |
+| Questions and answers           | `src/assets/i18n/<locale>/content.json`      |
+| Search titles and descriptions  | `content.json` and `ui.json` (`seo`)         |
+| Default meta tags, CSP          | `src/index.html`                             |
 | Public address of the site      | `src/environments/site.json`                 |
 
 To add a project: export the screens as `webp` and `avif` to
-`src/assets/images/projects/<slug>/`, add an entry to `projects.data.ts` and the URL to
-`public/sitemap.xml`.
+`src/assets/images/projects/<slug>/`, add an entry to `projects.data.ts`, its texts to the three
+`content.json` files and draw its share images:
+
+```bash
+npm install --no-save puppeteer-core && node tools/og-images.mjs
+```
 
 ## Animation and accessibility
 
@@ -139,7 +160,9 @@ The site is static and collects nothing. It shares its origin
 
 - No service worker and no PWA manifest. A worker at the root would take over the other apps.
 - No third-party scripts, fonts or requests. Everything is served from the same origin.
-- Strict Content Security Policy in `src/index.html` (`script-src 'self'`, no inline scripts).
+- Strict Content Security Policy in `src/index.html` (`script-src 'self'` plus the hash of the
+  one inline script, which runs before the first paint). The build prints the new hash when that
+  script changes, and fails on any other inline script.
 - Browser storage: a single `localStorage` key, `gr-reduced-motion`, written only when the
   visitor uses the motion toggle.
 - Templates never use `innerHTML`.
@@ -162,10 +185,13 @@ The site is published by hand to the root of the user site repository
 To undo a release, `git revert` its commit in that repository and push.
 
 After the Angular build, `tools/postbuild.mjs` applies the public address from
-`src/environments/site.json` to `index.html`, `sitemap.xml` and `robots.txt`, then writes
-`404.html` (a copy of `index.html`, so any unknown path still boots the app) and
-`trabalhos/<slug>.html` for every project, so direct links such as `/trabalhos/mei-facil`
-answer 200 with their own title, description and Open Graph tags.
+`src/environments/site.json`, turns each project page into `trabalhos/<slug>.html` (so
+`/trabalhos/mei-facil` answers 200), writes `404.html` (an empty shell that boots the app and
+shows its "not found" page), `sitemap.xml`, `robots.txt` and `llms.txt`.
+
+After publishing, add the site to [Google Search Console](https://search.google.com/search-console)
+and [Bing Webmaster Tools](https://www.bing.com/webmasters) and submit
+`https://gabriieelreeis.github.io/sitemap.xml`.
 
 ### Moving to a custom domain later
 

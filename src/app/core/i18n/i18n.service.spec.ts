@@ -17,8 +17,8 @@ describe('I18nService', () => {
   });
 
   it('replaces named parameters', () => {
-    expect(service.translate('seo.projectTitle', { name: 'MEI Fácil' })).toBe(
-      'MEI Fácil | Gabriel Reis',
+    expect(service.translate('project.install.meta', { version: '1.0', size: '2 kB' })).toBe(
+      'Versão 1.0 · 2 kB · Chrome 111 ou mais novo',
     );
   });
 
@@ -36,19 +36,5 @@ describe('I18nService', () => {
 
     expect(service.translate('nav.about')).toBe('Sobre mí');
     expect(document.documentElement.lang).toBe('es');
-  });
-
-  it('applies the browser language on init and falls back to Portuguese', async () => {
-    const languages = vi.spyOn(window.navigator, 'languages', 'get');
-
-    languages.mockReturnValue(['fr-FR', 'es-AR', 'en']);
-    await service.init();
-    expect(service.locale()).toBe('es');
-
-    languages.mockReturnValue(['de', 'ja']);
-    await service.init();
-    expect(service.locale()).toBe('pt-BR');
-
-    languages.mockRestore();
   });
 });

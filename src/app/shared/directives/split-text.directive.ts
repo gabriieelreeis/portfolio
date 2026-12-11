@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Directive, ElementRef, OnDestroy, effect, inject, input } from '@angular/core';
+import { BROWSER_WINDOW } from '@core';
 import { InViewService } from '@core/viewport/in-view.service';
 import { SplitMode } from './split-text.types';
 
@@ -17,6 +18,7 @@ export class SplitTextDirective implements OnDestroy {
   private readonly document = inject(DOCUMENT);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly inView = inject(InViewService);
+  private readonly window = inject(BROWSER_WINDOW);
   private readonly stop: () => void;
 
   constructor() {
@@ -38,6 +40,12 @@ export class SplitTextDirective implements OnDestroy {
   }
 
   private render(text: string, mode: SplitMode): void {
+    // The pre-rendered page carries the plain text, once, for crawlers.
+    if (!this.window) {
+      this.element.textContent = text;
+      return;
+    }
+
     const label = this.document.createElement('span');
     label.className = 'visually-hidden';
     label.textContent = text;

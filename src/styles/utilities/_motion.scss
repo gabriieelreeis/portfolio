@@ -1,7 +1,8 @@
 @use '../abstracts' as *;
 
 // Scroll reveal: [grReveal] toggles .is-inview once the element enters the viewport.
-:root:not(.reduced-motion) {
+// Without JavaScript the page keeps the "no-js" class, so the pre-rendered content stays visible.
+:root:not(.reduced-motion, .no-js) {
   [data-reveal] {
     transition:
       opacity $duration-slow $ease-out,

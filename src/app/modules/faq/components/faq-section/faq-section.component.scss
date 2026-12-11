@@ -1,0 +1,37 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.faq {
+  &__inner {
+    @include container;
+    display: grid;
+    gap: fluid(2.5rem, 4rem);
+  }
+
+  &__list {
+    display: grid;
+    gap: 1.5rem;
+
+    @include up('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__item {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: fluid(1.25rem, 2rem);
+    border-radius: $radius-lg;
+    background: $color-card;
+    @include sticker;
+  }
+
+  &__question {
+    font-size: fluid(1.125rem, 1.5rem);
+    line-height: 1.1;
+  }
+}

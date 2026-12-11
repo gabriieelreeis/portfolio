@@ -10,9 +10,9 @@
       <span class="hero__line hero__line--last" aria-hidden="true">
         <gr-sticker class="hero__star" shape="star" color="tangerine" grDraggable />
         @for (char of lastName; track $index) {
-          <span class="hero__char hero__char--accent" [style.--i]="$index + firstName.length">
-            {{ char }}
-          </span>
+          <span class="hero__char hero__char--accent" [style.--i]="$index + firstName.length">{{
+            char
+          }}</span>
         }
       </span>
     </h1>
@@ -37,11 +37,11 @@
     <p class="hero__lead">{{ 'hero.lead' | t }}</p>
 
     <div class="hero__actions">
-      <a class="btn btn--primary btn--large" routerLink="/" fragment="contato">
+      <a class="btn btn--primary btn--large" [routerLink]="'/' | localePath" fragment="contato">
         {{ 'common.requestQuote' | t }}
         <span class="btn__icon" aria-hidden="true">↗</span>
       </a>
-      <a class="btn btn--large" routerLink="/" fragment="trabalhos">
+      <a class="btn btn--large" [routerLink]="'/' | localePath" fragment="trabalhos">
         {{ 'common.seeWork' | t }}
         <span class="btn__icon" aria-hidden="true">↓</span>
       </a>
