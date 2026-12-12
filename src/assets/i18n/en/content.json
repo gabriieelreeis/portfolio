@@ -429,6 +429,82 @@
         "User profile with a customizable avatar",
         "Avatar builder, with the chosen piece highlighted"
       ]
+    },
+    "estiva": {
+      "name": "Estiva",
+      "seoTitle": "Estiva: brand identity proposal | Gabriel Reis",
+      "seoDescription": "Brand identity proposal for a residential condominium: a sailboat logo, colors, typeface, branded pieces and an app concept for residents.",
+      "category": "Brand identity (proposal)",
+      "tagline": "Leisure, sports and comfort in one place.",
+      "summary": "I created the brand identity proposal for a future residential condominium: logo, colors, typeface, branded pieces and an app concept for residents.",
+      "problem": "Give a visual identity to a condominium that did not exist yet. It was presented as a suggestion and was not built.",
+      "solution": "The sail in the logo stands for lightness, freedom and constancy. Blue stands for trust and calm, and the typeface is Qualify.",
+      "features": [
+        "Logo, color palette and typeface.",
+        "Branded sign, badge, pens and billboard.",
+        "App concept for the condominium, with front desk, bookings, notices and deliveries."
+      ],
+      "technologies": ["Brand identity", "Logo", "Mockups", "App interface"],
+      "role": "Design, end to end.",
+      "platforms": "Brand, printed pieces and app concept",
+      "note": "A proposal presented as a suggestion. The pieces are mockups. Texts in the images are in Portuguese.",
+      "gallery": [
+        "Estiva logo in white and light blue on a dark blue background",
+        "Brand concept: the boat sail, the Qualify typeface and the colors",
+        "Golden Estiva sign on a wall",
+        "Badge and lanyard with the Estiva brand",
+        "Blue pens with the Estiva logo",
+        "Billboard reading leisure, sports and comfort in one place",
+        "Hand holding a phone with the condominium app concept",
+        "App concept screen with the meaning of each button"
+      ]
+    },
+    "wow-agencia": {
+      "name": "WOW Agência Criativa",
+      "seoTitle": "WOW: website design and development | Gabriel Reis",
+      "seoDescription": "I designed and built the new website of WOW Agência Criativa, a creative agency, with a takeoff theme, for desktop and phone. Made in 2019.",
+      "category": "Website: design and development",
+      "tagline": "Taking off has never been so easy.",
+      "summary": "I designed and built the new website of WOW Agência Criativa, with a takeoff theme, for desktop and phone.",
+      "problem": "The agency's new campaign wanted sales to take off, and the website had to follow that idea.",
+      "solution": "A takeoff look, with rocket, purple sky and clouds, carried from the opening screen to the inner pages and adapted to the phone.",
+      "features": [
+        "Home page with the agency's services.",
+        "About page with mission, vision and values.",
+        "Phone version."
+      ],
+      "technologies": ["Web design", "Web development", "Desktop layout", "Phone layout"],
+      "role": "Website design and development, end to end.",
+      "platforms": "Website for desktop and phone",
+      "gallery": [
+        "Cover of the new WOW website, with a rocket and a phone showing the home page",
+        "Home page of the website with the rocket and the list of services",
+        "About WOW page, with mission, vision and values",
+        "Four phones with the screens of the mobile version"
+      ]
+    },
+    "emporio-da-pizza": {
+      "name": "Empório da Pizza",
+      "seoTitle": "Empório da Pizza: social media design | Gabriel Reis",
+      "seoDescription": "New social media identity for Empório da Pizza, a pizza delivery shop, with feed artwork. Made in 2019 at WOW Agência Criativa, a creative agency.",
+      "category": "Social media",
+      "tagline": "Colorful feed artwork for a pizza delivery shop.",
+      "summary": "I created the new social media identity for the pizza shop Empório da Pizza, at WOW Agência Criativa.",
+      "problem": "Refresh the shop's social media with posts that read as one brand.",
+      "solution": "One bold color per artwork, large headlines and the same yellow band with the logo at the bottom to tie the set together.",
+      "features": [
+        "Feed artwork about flavors, delivery and the weekend.",
+        "Price and promotion pieces.",
+        "The same footer with the logo on every artwork."
+      ],
+      "technologies": ["Social media", "Social media identity", "Feed artwork"],
+      "role": "Design, end to end.",
+      "platforms": "Social media",
+      "gallery": [
+        "Cover of the 2019 social media work",
+        "Four artworks: pizza slice, love triangle, a respectable pizza and home delivery",
+        "Four artworks: start of the week, weekend, pizza with friends and a special price"
+      ]
     }
   }
 }

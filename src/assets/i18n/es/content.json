@@ -429,6 +429,87 @@
         "Perfil del usuario con avatar personalizable",
         "Armado del avatar, con la pieza elegida resaltada"
       ]
+    },
+    "estiva": {
+      "name": "Estiva",
+      "seoTitle": "Estiva: propuesta de identidad visual | Gabriel Reis",
+      "seoDescription": "Propuesta de identidad visual para un condominio residencial: logo con vela de barco, colores, tipografía, piezas aplicadas y concepto de app.",
+      "category": "Identidad visual (propuesta)",
+      "tagline": "Ocio, deporte y confort en un solo lugar.",
+      "summary": "Creé la propuesta de identidad visual de un futuro condominio residencial: logo, colores, tipografía, piezas aplicadas y un concepto de app para los vecinos.",
+      "problem": "Dar identidad visual a un condominio que todavía no existía. Se presentó como sugerencia y no es un proyecto ejecutado.",
+      "solution": "La vela de barco del logo evoca ligereza, libertad y constancia. El azul representa confianza y tranquilidad, y la tipografía es Qualify.",
+      "features": [
+        "Logo, paleta de colores y tipografía.",
+        "Letrero, credencial, bolígrafos y valla publicitaria con la marca.",
+        "Concepto de app del condominio, con portería, reservas, avisos y entregas."
+      ],
+      "technologies": ["Identidad visual", "Logotipo", "Mockups", "Interfaz de app"],
+      "role": "Diseño hecho de punta a punta.",
+      "platforms": "Marca, piezas impresas y concepto de app",
+      "note": "Propuesta presentada como sugerencia. Las piezas son simulaciones (mockups). Los textos de las imágenes están en portugués.",
+      "gallery": [
+        "Logo Estiva en blanco y azul claro sobre fondo azul oscuro",
+        "Concepto de la marca: la vela de barco, la tipografía Qualify y los colores",
+        "Letrero dorado con el logo Estiva en una pared",
+        "Credencial y cordón con la marca Estiva",
+        "Bolígrafos azules con el logo Estiva",
+        "Valla publicitaria con la frase ocio, deporte y confort en un solo lugar",
+        "Mano sosteniendo un móvil con el concepto de la app del condominio",
+        "Pantallas del concepto de app con la explicación de cada botón"
+      ]
+    },
+    "wow-agencia": {
+      "name": "WOW Agência Criativa",
+      "seoTitle": "WOW: diseño y desarrollo del sitio web | Gabriel Reis",
+      "seoDescription": "Diseñé y programé el nuevo sitio web de WOW Agência Criativa, con tema de despegue, cohete y nubes, para ordenador y móvil. Trabajo de 2019.",
+      "category": "Sitio web: diseño y desarrollo",
+      "tagline": "Despegar nunca fue tan fácil.",
+      "summary": "Diseñé y programé el nuevo sitio web de WOW Agência Criativa, con tema de despegue, para ordenador y móvil.",
+      "problem": "La nueva campaña de la agencia quería que las ventas despegaran, y el sitio tenía que acompañar esa idea.",
+      "solution": "Una estética de despegue, con cohete, cielo morado y nubes, desde la portada hasta las páginas internas y adaptada al móvil.",
+      "features": [
+        "Página de inicio con los servicios de la agencia.",
+        "Página Sobre con misión, visión y valores.",
+        "Versión para móvil."
+      ],
+      "technologies": [
+        "Diseño web",
+        "Desarrollo web",
+        "Diseño para ordenador",
+        "Diseño para móvil"
+      ],
+      "role": "Diseño y desarrollo del sitio, de punta a punta.",
+      "platforms": "Sitio web para ordenador y móvil",
+      "gallery": [
+        "Portada del nuevo sitio de WOW, con un cohete y un móvil que muestra la página de inicio",
+        "Página de inicio del sitio con el cohete y la lista de servicios",
+        "Página Sobre WOW, con misión, visión y valores",
+        "Cuatro móviles con las pantallas de la versión móvil"
+      ]
+    },
+    "emporio-da-pizza": {
+      "name": "Empório da Pizza",
+      "seoTitle": "Empório da Pizza: diseño para redes sociales | Gabriel Reis",
+      "seoDescription": "Nueva identidad para las redes sociales de la pizzería Empório da Pizza, con piezas para el feed. Trabajo de 2019, hecho en WOW Agência Criativa.",
+      "category": "Redes sociales",
+      "tagline": "Piezas coloridas para el feed de una pizzería a domicilio.",
+      "summary": "Creé la nueva identidad visual para las redes sociales de la pizzería Empório da Pizza, en WOW Agência Criativa.",
+      "problem": "Renovar la imagen de las redes sociales de la pizzería, con publicaciones que se reconozcan como de la misma marca.",
+      "solution": "Un color fuerte por pieza, titulares grandes y la misma franja amarilla con el logo al pie, que une el conjunto.",
+      "features": [
+        "Piezas para el feed sobre sabores, reparto y fin de semana.",
+        "Piezas de precio y promoción.",
+        "El mismo pie con el logo en todas las piezas."
+      ],
+      "technologies": ["Redes sociales", "Identidad para redes", "Piezas para el feed"],
+      "role": "Diseño hecho de punta a punta.",
+      "platforms": "Redes sociales",
+      "gallery": [
+        "Portada del trabajo de redes sociales de 2019",
+        "Cuatro piezas: porción de pizza, triángulo amoroso, una pizza de respeto y entrega a domicilio",
+        "Cuatro piezas: inicio de semana, fin de semana, pizza con amigos y precio promocional"
+      ]
     }
   }
 }
