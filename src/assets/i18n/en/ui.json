@@ -57,7 +57,12 @@
     "lead": "Field apps that work without internet, TV streaming, invoice issuing from the phone and more.",
     "countLabel": "projects",
     "ctaTitle": "The next one could be yours",
-    "ctaLead": "Tell me your idea and I'll reply with a simple path forward."
+    "ctaLead": "Tell me your idea and I'll reply with a simple path forward.",
+    "design": {
+      "title": "Design and branding",
+      "lead": "Brand identity, web design and social media.",
+      "more": "See more on Behance"
+    }
   },
   "project": {
     "problem": "The problem",
@@ -86,6 +91,16 @@
       "step4": "Click “Load unpacked” and choose the extracted folder, the one that contains the manifest.json file.",
       "step5": "Open YouTube and, from Chrome's puzzle-piece icon, pin YT Essentials to reach its options quickly.",
       "update": "To update, download the new version and replace the folder; then click the extension's reload icon at chrome://extensions."
+    },
+    "design": {
+      "problem": "The challenge",
+      "features": "What was created",
+      "technologies": "Areas of work",
+      "platforms": "Formats",
+      "gallery": "Project artwork gallery",
+      "galleryHint": "Drag or use the arrows to see every piece",
+      "previous": "Previous piece",
+      "next": "Next piece"
     }
   },
   "process": {

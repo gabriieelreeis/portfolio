@@ -2,16 +2,22 @@
   <div class="gallery__head">
     <div>
       <h2 class="gallery__title" id="gallery-title">{{ 'project.gallery' | t }}</h2>
-      <p class="gallery__hint">{{ 'project.galleryHint' | t }}</p>
+      <p class="gallery__hint">
+        {{ (design() ? 'project.design.galleryHint' : 'project.galleryHint') | t }}
+      </p>
     </div>
     <div class="gallery__nav">
       <button type="button" class="gallery__button" (click)="step(-1)">
         <span aria-hidden="true">←</span>
-        <span class="visually-hidden">{{ 'project.previous' | t }}</span>
+        <span class="visually-hidden">
+          {{ (design() ? 'project.design.previous' : 'project.previous') | t }}
+        </span>
       </button>
       <button type="button" class="gallery__button" (click)="step(1)">
         <span aria-hidden="true">→</span>
-        <span class="visually-hidden">{{ 'project.next' | t }}</span>
+        <span class="visually-hidden">
+          {{ (design() ? 'project.design.next' : 'project.next') | t }}
+        </span>
       </button>
     </div>
   </div>
@@ -22,7 +28,7 @@
     role="region"
     tabindex="0"
     data-cursor="drag"
-    [attr.aria-label]="'a11y.gallery' | t"
+    [attr.aria-label]="(design() ? 'project.design.gallery' : 'a11y.gallery') | t"
     (pointerdown)="onPointerDown($event)"
     (pointermove)="onPointerMove($event)"
     (pointerup)="onPointerUp($event)"
@@ -30,12 +36,21 @@
   >
     <ul class="gallery__list" [class]="'gallery__list--' + project().device">
       @for (item of project().gallery; track item.image.path) {
-        <li class="gallery__item" grReveal="rise" [grRevealDelay]="$index * 70">
+        <li
+          class="gallery__item"
+          grReveal="rise"
+          [grRevealDelay]="$index * 70"
+          [style.--art-ratio]="item.image.width / item.image.height"
+        >
           <figure class="gallery__figure">
             @if (project().device === 'phone') {
               <gr-phone-frame [style.--phone-ratio]="ratio(item)">
                 <gr-picture [image]="item.image" sizes="17rem" />
               </gr-phone-frame>
+            } @else if (design()) {
+              <div class="gallery__art">
+                <gr-picture [image]="item.image" sizes="(min-width: 64rem) 40rem, 86vw" />
+              </div>
             } @else {
               <gr-browser-frame
                 [variant]="project().device === 'tv' ? 'tv' : 'browser'"

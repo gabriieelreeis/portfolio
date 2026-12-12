@@ -104,6 +104,25 @@
     top: 12%;
   }
 
+  // The piece is as large as the box allows, without cropping.
+  &__art-box {
+    position: absolute;
+    inset: 9% 10%;
+    display: grid;
+    place-items: center;
+    container-type: size;
+  }
+
+  &__art {
+    position: relative;
+    overflow: hidden;
+    width: min(100cqw, 100cqh * var(--art-ratio));
+    aspect-ratio: var(--art-ratio);
+    border-radius: $radius-md;
+    rotate: -3deg;
+    @include sticker;
+  }
+
   &__sticker {
     position: absolute;
     top: 6%;

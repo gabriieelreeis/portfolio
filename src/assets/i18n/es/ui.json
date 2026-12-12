@@ -57,7 +57,12 @@
     "lead": "Apps de campo que funcionan sin internet, streaming para TV, emisión de facturas desde el celular y más.",
     "countLabel": "proyectos",
     "ctaTitle": "El próximo puede ser el tuyo",
-    "ctaLead": "Cuéntame tu idea y te respondo con un camino sencillo."
+    "ctaLead": "Cuéntame tu idea y te respondo con un camino sencillo.",
+    "design": {
+      "title": "Diseño y branding",
+      "lead": "Identidad visual, diseño web y redes sociales.",
+      "more": "Ver más en Behance"
+    }
   },
   "project": {
     "problem": "El problema",
@@ -86,6 +91,16 @@
       "step4": "Haz clic en “Cargar descomprimida” y elige la carpeta extraída, la que contiene el archivo manifest.json.",
       "step5": "Abre YouTube y, desde el icono de pieza de rompecabezas de Chrome, ancla YT Essentials para llegar rápido a sus opciones.",
       "update": "Para actualizar, descarga la versión nueva y reemplaza la carpeta; luego haz clic en el icono de recargar de la extensión en chrome://extensions."
+    },
+    "design": {
+      "problem": "El desafío",
+      "features": "Lo que se creó",
+      "technologies": "Áreas del trabajo",
+      "platforms": "Formatos",
+      "gallery": "Galería de piezas del proyecto",
+      "galleryHint": "Arrastra o usa las flechas para ver todas las piezas",
+      "previous": "Pieza anterior",
+      "next": "Pieza siguiente"
     }
   },
   "process": {

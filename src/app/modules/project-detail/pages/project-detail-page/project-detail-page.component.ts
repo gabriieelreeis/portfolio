@@ -32,13 +32,20 @@ export class ProjectDetailPageComponent {
     () => this.projects.findBySlug(this.resolved().slug) ?? this.resolved(),
   );
 
+  protected readonly design = computed(() => this.project().device === 'artwork');
+
   protected readonly next = computed(() => this.projects.nextAfter(this.project().slug));
 
   protected readonly meta = computed<readonly MetaEntry[]>(() => {
     const project = this.project();
     const entries: MetaEntry[] = [
       { label: this.i18n.translate('project.role'), value: project.role },
-      { label: this.i18n.translate('project.platforms'), value: project.platforms },
+      {
+        label: this.i18n.translate(
+          this.design() ? 'project.design.platforms' : 'project.platforms',
+        ),
+        value: project.platforms,
+      },
     ];
 
     if (project.year) {

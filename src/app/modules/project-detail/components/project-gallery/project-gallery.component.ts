@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  computed,
   inject,
   input,
   viewChild,
@@ -18,6 +19,8 @@ import { GalleryItem, Project } from '@modules/work';
 })
 export class ProjectGalleryComponent {
   readonly project = input.required<Project>();
+
+  protected readonly design = computed(() => this.project().device === 'artwork');
 
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly motion = inject(MotionService);

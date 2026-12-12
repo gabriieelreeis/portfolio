@@ -32,7 +32,8 @@
   <div class="detail__body">
     <section class="detail__block" aria-labelledby="problem-title">
       <h2 class="detail__heading" id="problem-title" grReveal="rise">
-        <span class="pill pill--tangerine">01</span> {{ 'project.problem' | t }}
+        <span class="pill pill--tangerine">01</span>
+        {{ (design() ? 'project.design.problem' : 'project.problem') | t }}
       </h2>
       <p class="detail__text" grReveal="rise" [grRevealDelay]="80">{{ project().problem }}</p>
     </section>
@@ -46,7 +47,8 @@
 
     <section class="detail__block" aria-labelledby="features-title">
       <h2 class="detail__heading" id="features-title" grReveal="rise">
-        <span class="pill pill--sun">03</span> {{ 'project.features' | t }}
+        <span class="pill pill--sun">03</span>
+        {{ (design() ? 'project.design.features' : 'project.features') | t }}
       </h2>
       <ul class="detail__list">
         @for (feature of project().features; track feature) {
@@ -71,7 +73,7 @@
     <section class="detail__block" aria-labelledby="tech-title">
       <h2 class="detail__heading" id="tech-title" grReveal="rise">
         <span class="pill pill--cobalt">{{ project().highlights ? '05' : '04' }}</span>
-        {{ 'project.technologies' | t }}
+        {{ (design() ? 'project.design.technologies' : 'project.technologies') | t }}
       </h2>
       <ul class="pill-list detail__tech">
         @for (technology of project().technologies; track technology) {

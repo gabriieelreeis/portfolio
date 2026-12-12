@@ -10,6 +10,12 @@ describe('PROJECT_BASES', () => {
     slugs.forEach((slug) => expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/));
   });
 
+  it('lists the design pieces after the apps and sites', () => {
+    const designs = PROJECT_BASES.map((project) => project.device === 'artwork');
+
+    expect(designs).toEqual([...designs].sort((a, b) => Number(a) - Number(b)));
+  });
+
   it('points every cover index at an existing gallery item', () => {
     PROJECT_BASES.forEach((project) => {
       expect(project.cover.length).toBeGreaterThan(0);

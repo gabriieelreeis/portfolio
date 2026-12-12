@@ -22,6 +22,18 @@
         </gr-phone-frame>
       }
     }
+    @case ('artwork') {
+      @for (item of items(); track item.image.path) {
+        <div class="cover__art-box">
+          <div
+            class="cover__device cover__art"
+            [style.--art-ratio]="item.image.width / item.image.height"
+          >
+            <gr-picture [image]="item.image" [sizes]="sizes()" [priority]="priority()" />
+          </div>
+        </div>
+      }
+    }
     @default {
       @for (item of items(); track item.image.path) {
         <gr-browser-frame

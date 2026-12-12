@@ -17,6 +17,12 @@ export class ProjectsService {
     return PROJECT_BASES.map((base) => localizeProject(base, texts[base.slug]));
   });
 
+  // The design pieces are listed apart, after the apps and sites.
+  readonly apps = computed(() => this.projects().filter((project) => project.device !== 'artwork'));
+  readonly designs = computed(() =>
+    this.projects().filter((project) => project.device === 'artwork'),
+  );
+
   findBySlug(slug: string): Project | undefined {
     return this.projects().find((project) => project.slug === slug);
   }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SITE_CONFIG } from '@core';
 import { ProjectsService } from '../../services/projects.service';
 
 @Component({
@@ -9,5 +10,9 @@ import { ProjectsService } from '../../services/projects.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkSectionComponent {
-  protected readonly projects = inject(ProjectsService).projects;
+  private readonly projects = inject(ProjectsService);
+
+  protected readonly apps = this.projects.apps;
+  protected readonly designs = this.projects.designs;
+  protected readonly behance = inject(SITE_CONFIG).social.find((link) => link.id === 'behance');
 }

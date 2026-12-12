@@ -10,13 +10,13 @@
         tone="pink"
       />
       <p class="work__count" grReveal="pop">
-        <span>{{ projects().length }}</span>
+        <span>{{ apps().length }}</span>
         {{ 'work.countLabel' | t }}
       </p>
     </div>
 
     <ul class="work__grid">
-      @for (project of projects(); track project.slug) {
+      @for (project of apps(); track project.slug) {
         <li class="work__item" [class.work__item--featured]="project.featured">
           <gr-project-card [project]="project" [index]="$index" />
         </li>
@@ -32,5 +32,28 @@
         </a>
       </li>
     </ul>
+
+    <div class="work__design">
+      <div class="work__design-head" grReveal="rise">
+        <h2 class="work__design-title" id="design-title">{{ 'work.design.title' | t }}</h2>
+        <p class="work__design-lead">{{ 'work.design.lead' | t }}</p>
+      </div>
+
+      <ul class="work__grid work__grid--design" aria-labelledby="design-title">
+        @for (project of designs(); track project.slug) {
+          <li class="work__item">
+            <gr-project-card [project]="project" [index]="apps().length + $index" />
+          </li>
+        }
+      </ul>
+
+      @if (behance) {
+        <a class="btn work__behance" [href]="behance.url" target="_blank" rel="noopener noreferrer">
+          {{ 'work.design.more' | t }}
+          <span class="btn__icon" aria-hidden="true">↗</span>
+          <span class="visually-hidden">({{ 'a11y.externalLink' | t }})</span>
+        </a>
+      }
+    </div>
   </div>
 </section>

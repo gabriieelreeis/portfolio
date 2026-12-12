@@ -100,12 +100,26 @@
     }
   }
 
+  // Design pieces keep their own shape and share the same height when there is room.
+  &__list--artwork .gallery__item {
+    width: min(86vw, 30rem * var(--art-ratio));
+  }
+
+  &__art {
+    overflow: hidden;
+    aspect-ratio: var(--art-ratio);
+    border: $border-width solid $color-ink;
+    border-radius: $radius-md;
+    box-shadow: 6px 6px 0 $color-sun;
+  }
+
   &__item {
     scroll-snap-align: center;
   }
 
   &__figure {
     display: grid;
+    align-content: start;
     gap: 1.1rem;
   }
 

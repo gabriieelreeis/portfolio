@@ -30,11 +30,15 @@ export class ProjectCoverComponent {
     this.project().device === 'phone' ? 'burst' : 'spark',
   );
 
-  protected readonly sizes = computed(() =>
-    this.project().device === 'phone'
-      ? '(min-width: 64rem) 16rem, 34vw'
-      : '(min-width: 64rem) 44rem, 84vw',
-  );
+  protected readonly sizes = computed(() => {
+    if (this.project().device === 'phone') {
+      return '(min-width: 64rem) 16rem, 34vw';
+    }
+
+    return this.project().device === 'artwork' && this.layout() === 'card'
+      ? '(min-width: 64rem) 22rem, 80vw'
+      : '(min-width: 64rem) 44rem, 84vw';
+  });
 
   protected ratio(item: GalleryItem): string {
     return `${item.image.width} / ${item.image.height}`;

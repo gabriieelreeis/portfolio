@@ -31,7 +31,12 @@
 
     <p class="project__tagline">{{ project().tagline }}</p>
 
-    <ul class="pill-list" [attr.aria-label]="'a11y.techList' | t">
+    <ul
+      class="pill-list"
+      [attr.aria-label]="
+        (project().device === 'artwork' ? 'project.design.technologies' : 'a11y.techList') | t
+      "
+    >
       @for (technology of technologies(); track technology) {
         <li class="pill">{{ technology }}</li>
       }

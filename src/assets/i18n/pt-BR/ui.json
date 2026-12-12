@@ -57,7 +57,12 @@
     "lead": "Apps de campo que funcionam sem internet, streaming para TV, emissão de nota fiscal pelo celular e mais.",
     "countLabel": "projetos",
     "ctaTitle": "O próximo pode ser o seu",
-    "ctaLead": "Conte a sua ideia e eu respondo com um caminho simples."
+    "ctaLead": "Conte a sua ideia e eu respondo com um caminho simples.",
+    "design": {
+      "title": "Design e branding",
+      "lead": "Identidade visual, web design e redes sociais.",
+      "more": "Ver mais no Behance"
+    }
   },
   "project": {
     "problem": "O problema",
@@ -86,6 +91,16 @@
       "step4": "Clique em “Carregar sem compactação” e escolha a pasta extraída, a que contém o arquivo manifest.json.",
       "step5": "Abra o YouTube e, no ícone de quebra-cabeça do Chrome, fixe a YT Essentials para chegar rápido às opções.",
       "update": "Para atualizar, baixe a versão nova e substitua a pasta; depois clique no ícone de recarregar da extensão em chrome://extensions."
+    },
+    "design": {
+      "problem": "O desafio",
+      "features": "O que foi criado",
+      "technologies": "Áreas do trabalho",
+      "platforms": "Formatos",
+      "gallery": "Galeria de peças do projeto",
+      "galleryHint": "Arraste ou use as setas para ver todas as peças",
+      "previous": "Peça anterior",
+      "next": "Próxima peça"
     }
   },
   "process": {

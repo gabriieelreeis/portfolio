@@ -46,11 +46,14 @@ const projects = await Promise.all(
     .map(async (block) => {
       const slug = block.match(/slug: '([^']+)'/)[1];
       const [, kind, shot] = block.match(/(phoneShot|wideShot)\('[^']+', '([^']+)'/);
+      const artwork = block.includes("device: 'artwork'");
+      const size = block.match(/wideShot\('[^']+', '[^']+', (\d+), (\d+)\)/);
 
       return {
         slug,
         color: block.match(/color: '([^']+)'/)[1],
-        wide: kind === 'wideShot',
+        shape: artwork ? 'art' : kind === 'wideShot' ? 'wide' : 'phone',
+        ratio: artwork ? Number(size[1]) / Number(size[2]) : 0,
         image: await widest(`src/assets/images/projects/${slug}/`, shot),
       };
     }),
@@ -58,8 +61,14 @@ const projects = await Promise.all(
 
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
-function template({ color, eyebrow, title, text, image, shape }) {
+function template({ color, eyebrow, title, text, image, shape, ratio }) {
   const light = color === 'cobalt';
+  // A design piece keeps its own shape.
+  const width = Math.round(Math.min(440, 460 * ratio));
+  const art =
+    shape === 'art'
+      ? `style="width:${width}px;height:${Math.round(width / ratio)}px;top:${Math.round((630 - width / ratio) / 2)}px"`
+      : '';
 
   return `<!doctype html><meta charset="utf-8"><style>
     @font-face { font-family: Display; src: url(${fonts.display}); font-weight: 200 900; }
@@ -83,6 +92,7 @@ function template({ color, eyebrow, title, text, image, shape }) {
     .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     .phone { right: 112px; top: 62px; width: 262px; height: 540px; }
     .wide { right: 48px; top: 186px; width: 442px; height: 254px; }
+    .art { right: 56px; }
     .photo { right: 84px; top: 112px; width: 340px; height: 410px; }
     .photo img { object-position: 46% 22%; }
   </style>
@@ -92,7 +102,7 @@ function template({ color, eyebrow, title, text, image, shape }) {
     <div><div class="eyebrow">${escape(eyebrow)}</div><h1>${escape(title)}</h1></div>
     <p class="text">${escape(text)}</p>
   </div>
-  <div class="shot ${shape}"><img src="${image}"></div>`;
+  <div class="shot ${shape}" ${art}><img src="${image}"></div>`;
 }
 
 const photo = await widest('src/assets/images/profile/', 'gabriel-reis');
@@ -140,7 +150,8 @@ for (const locale of LOCALES) {
       title: texts.name,
       text: texts.tagline,
       image: project.image,
-      shape: project.wide ? 'wide' : 'phone',
+      shape: project.shape,
+      ratio: project.ratio,
     });
   }
 }

@@ -1,7 +1,8 @@
 import { ProjectTexts } from '@core';
 import { PaletteColor, ResponsiveImage } from '@shared';
 
-export type ProjectDevice = 'phone' | 'tv' | 'browser';
+// 'artwork' is a design piece shown as it is, without a device around it.
+export type ProjectDevice = 'phone' | 'tv' | 'browser' | 'artwork';
 
 // A gallery image before its description is known (the text depends on the language).
 export type GalleryShot = Omit<ResponsiveImage, 'alt'>;

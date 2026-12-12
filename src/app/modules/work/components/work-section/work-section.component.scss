@@ -53,6 +53,39 @@
     }
   }
 
+  &__grid--design {
+    @include up('lg') {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__design {
+    display: grid;
+    gap: fluid(1.5rem, 2.25rem);
+    justify-items: start;
+    padding-top: fluid(2rem, 3rem);
+    border-top: $border-width solid $color-ink;
+
+    .work__grid {
+      justify-self: stretch;
+    }
+  }
+
+  &__design-head {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__design-title {
+    font-size: fluid(1.75rem, 3rem);
+    line-height: 1;
+  }
+
+  &__design-lead {
+    max-width: 32rem;
+    font-size: 1.0625rem;
+  }
+
   &__item--featured {
     @include up('md') {
       grid-column: 1 / -1;
