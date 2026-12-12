@@ -143,6 +143,10 @@ To add a project: export the screens as `webp` and `avif` to
 npm install --no-save puppeteer-core && node tools/og-images.mjs
 ```
 
+A design piece uses `device: 'artwork'`: its images are shown without a device around them and
+the project is listed under "Design and branding", after the apps and sites. Keep these last in
+`projects.data.ts`.
+
 ## Animation and accessibility
 
 - CSS, the Web Animations API and the View Transitions API (through the Angular router).
