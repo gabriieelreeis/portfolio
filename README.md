@@ -181,10 +181,12 @@ The site is published by hand to the root of the user site repository
 
 1. `npm ci`, `npm run lint`, `npm test`, `npm run build`.
 2. Copy the content of `dist/portfolio/browser/` to the root of that repository, replacing the
-   previous build (keep its `README.md`).
+   previous build (keep its `README.md` and `previa-rc-futuro/`, a preview that does not come
+   from this project). Before pushing, `git diff --cached --stat -- previa-rc-futuro` must print
+   nothing.
 3. Commit and push (a normal commit, never a force push). GitHub Pages updates in a few minutes.
 4. Check the home page, a project page opened by its direct link, an unknown address and
-   `https://gabriieelreeis.github.io/escala-motoristas/`.
+   `https://gabriieelreeis.github.io/escala-motoristas/` (and `/previa-rc-futuro/` while it exists).
 
 To undo a release, `git revert` its commit in that repository and push.
 

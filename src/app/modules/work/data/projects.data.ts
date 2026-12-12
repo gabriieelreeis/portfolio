@@ -147,11 +147,10 @@ export const PROJECT_BASES: readonly ProjectBase[] = [
       wideShot('estiva', '01-logo', 1527, 1080),
       wideShot('estiva', '02-conceito', 1527, 1080),
       wideShot('estiva', '03-letreiro', 1527, 1080),
-      wideShot('estiva', '04-cracha', 1527, 1080),
+      wideShot('estiva', '04-uniforme', 1527, 1080),
       wideShot('estiva', '05-canetas', 1527, 1080),
       wideShot('estiva', '06-outdoor', 1527, 1080),
       wideShot('estiva', '07-app-na-mao', 1527, 1080),
-      wideShot('estiva', '08-telas-do-app', 1527, 1080),
     ],
   },
   {
